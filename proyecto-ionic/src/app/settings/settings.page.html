@@ -1,0 +1,221 @@
+<ion-header [translucent]="true" class="professional-header">
+  <ion-toolbar class="toolbar-modern">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">Configuración</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="logout-button" (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="professional-settings" [fullscreen]="true">
+  <div class="settings-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <div class="welcome-icon">
+        <ion-icon name="settings-outline"></ion-icon>
+      </div>
+      <h1 class="welcome-title">Configuración</h1>
+      <p class="welcome-subtitle">Personaliza tu experiencia en el restaurante</p>
+    </div>
+
+    <!-- Account Settings -->
+    <div class="settings-section">
+      <div class="section-header">
+        <ion-icon name="person-outline"></ion-icon>
+        <h3 class="section-title">Cuenta</h3>
+      </div>
+      <div class="section-content">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Cambiar Contraseña</h4>
+            <p class="setting-description">Actualiza tu contraseña de acceso</p>
+          </div>
+          <ion-button fill="outline" size="small" class="setting-action">
+            <ion-icon slot="icon-only" name="key-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Método de Pago Predeterminado</h4>
+            <p class="setting-description">Configura tu método de pago favorito</p>
+          </div>
+          <div class="setting-control">
+            <ion-select placeholder="Seleccionar" class="payment-select">
+              <ion-select-option value="efectivo">Efectivo</ion-select-option>
+              <ion-select-option value="tarjeta">Tarjeta de Crédito</ion-select-option>
+              <ion-select-option value="transferencia">Transferencia</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications Settings -->
+    <div class="settings-section">
+      <div class="section-header">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <h3 class="section-title">Notificaciones</h3>
+      </div>
+      <div class="section-content">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Notificaciones Push</h4>
+            <p class="setting-description">Recibe alertas sobre tus reservas</p>
+          </div>
+          <ion-toggle slot="end" checked class="setting-toggle"></ion-toggle>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Recordatorios de Reserva</h4>
+            <p class="setting-description">Recuérdame antes de mi reserva</p>
+          </div>
+          <ion-toggle slot="end" checked class="setting-toggle"></ion-toggle>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Promociones y Ofertas</h4>
+            <p class="setting-description">Recibe ofertas especiales del restaurante</p>
+          </div>
+          <ion-toggle slot="end" class="setting-toggle"></ion-toggle>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Notificaciones por Email</h4>
+            <p class="setting-description">Recibe confirmaciones por correo</p>
+          </div>
+          <ion-toggle slot="end" checked class="setting-toggle"></ion-toggle>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appearance Settings -->
+    <div class="settings-section">
+      <div class="section-header">
+        <ion-icon name="color-palette-outline"></ion-icon>
+        <h3 class="section-title">Apariencia</h3>
+      </div>
+      <div class="section-content">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Modo Oscuro</h4>
+            <p class="setting-description">Cambia entre tema claro y oscuro</p>
+          </div>
+          <ion-toggle slot="end" class="setting-toggle" (ionChange)="toggleDarkMode($event)"></ion-toggle>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Idioma</h4>
+            <p class="setting-description">Selecciona tu idioma preferido</p>
+          </div>
+          <div class="setting-control">
+            <ion-select placeholder="Español" class="language-select">
+              <ion-select-option value="es">Español</ion-select-option>
+              <ion-select-option value="en">English</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy Settings -->
+    <div class="settings-section">
+      <div class="section-header">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+        <h3 class="section-title">Privacidad</h3>
+      </div>
+      <div class="section-content">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Datos de Uso</h4>
+            <p class="setting-description">Ayúdanos a mejorar enviando datos anónimos</p>
+          </div>
+          <ion-toggle slot="end" class="setting-toggle"></ion-toggle>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Historial de Reservas</h4>
+            <p class="setting-description">Mantén tu historial de reservas privado</p>
+          </div>
+          <ion-toggle slot="end" checked class="setting-toggle"></ion-toggle>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Settings -->
+    <div class="settings-section">
+      <div class="section-header">
+        <ion-icon name="help-circle-outline"></ion-icon>
+        <h3 class="section-title">Soporte</h3>
+      </div>
+      <div class="section-content">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Centro de Ayuda</h4>
+            <p class="setting-description">Encuentra respuestas a preguntas frecuentes</p>
+          </div>
+          <ion-button fill="outline" size="small" class="setting-action">
+            <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Contactar Soporte</h4>
+            <p class="setting-description">Envíanos un mensaje para asistencia</p>
+          </div>
+          <ion-button fill="outline" size="small" class="setting-action">
+            <ion-icon slot="icon-only" name="mail-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h4 class="setting-name">Acerca de la App</h4>
+            <p class="setting-description">Versión 1.0.0 - Restaurante Colombiano</p>
+          </div>
+          <ion-button fill="outline" size="small" class="setting-action">
+            <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account Actions -->
+    <div class="account-actions">
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="warning"
+        class="action-button export-button">
+        <ion-icon slot="start" name="download-outline"></ion-icon>
+        Exportar Mis Datos
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="danger"
+        class="action-button delete-button">
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Eliminar Cuenta
+      </ion-button>
+    </div>
+
+    <!-- App Info -->
+    <div class="app-info">
+      <p class="app-version">Restaurante Colombiano v1.0.0</p>
+      <p class="app-copyright">© 2024 Todos los derechos reservados</p>
+    </div>
+  </div>
+</ion-content>

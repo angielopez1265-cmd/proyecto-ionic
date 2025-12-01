@@ -1,0 +1,416 @@
+$primary-color: #0f1419;
+$secondary-color: #1a2332;
+$accent-color: #6366f1;
+$accent-light: #e0e7ff;
+$text-dark: #0f1419;
+$text-light: #5a6b7a;
+$text-muted: #8a97a8;
+$border-color: #e2e8f0;
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$error-color: #ef4444;
+$background-light: #f8fafc;
+$background-white: #ffffff;
+
+$spacing-unit: 1rem;
+$border-radius: 12px;
+$border-radius-lg: 16px;
+$transition-speed: 0.3s;
+
+// Header
+.professional-header {
+  --background: #{$background-white};
+  --border-bottom: 1px solid #{$border-color};
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.toolbar-modern {
+  --padding-start: #{$spacing-unit};
+  --padding-end: #{$spacing-unit};
+  --min-height: 56px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #{$text-dark};
+}
+
+.logout-button {
+  --color: #{$accent-color};
+  --padding-start: 0.5rem;
+  --padding-end: 0.5rem;
+  transition: all $transition-speed ease;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+// Main Content
+.professional-settings {
+  --background: linear-gradient(135deg, #{$background-light} 0%, #{$background-white} 100%);
+}
+
+.settings-container {
+  padding: 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+// Welcome Section
+.welcome-section {
+  text-align: center;
+  padding: 2rem 0 3rem;
+  margin-bottom: 2rem;
+
+  .welcome-icon {
+    font-size: 4rem;
+    color: #{$accent-color};
+    margin-bottom: 1rem;
+    opacity: 0.8;
+  }
+
+  .welcome-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #{$text-dark};
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  .welcome-subtitle {
+    font-size: 1.1rem;
+    color: #{$text-light};
+    margin: 0;
+    font-weight: 400;
+  }
+}
+
+// Settings Sections
+.settings-section {
+  background: #{$background-white};
+  border-radius: #{$border-radius-lg};
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #{$border-color};
+  margin-bottom: 2rem;
+  overflow: hidden;
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid #{$border-color};
+    background: rgba(99, 102, 241, 0.05);
+
+    ion-icon {
+      color: #{$accent-color};
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #{$text-dark};
+      margin: 0;
+    }
+  }
+
+  .section-content {
+    padding: 1.5rem;
+  }
+}
+
+// Setting Items
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #{$border-color};
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .setting-info {
+    flex: 1;
+
+    .setting-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #{$text-dark};
+      margin: 0 0 0.25rem;
+    }
+
+    .setting-description {
+      font-size: 0.85rem;
+      color: #{$text-muted};
+      margin: 0;
+      line-height: 1.4;
+    }
+  }
+
+  .setting-control {
+    .payment-select,
+    .language-select {
+      --background: rgba(255, 255, 255, 0.5);
+      --border-radius: #{$border-radius};
+      --border-bottom: none;
+      --padding-start: 1rem;
+      --padding-end: 1rem;
+      --padding-top: 0.5rem;
+      --padding-bottom: 0.5rem;
+      --min-height: 40px;
+      border: 1px solid #{$border-color};
+      border-radius: #{$border-radius};
+      background: #{$background-white};
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      font-size: 14px;
+      transition: all $transition-speed ease;
+      min-width: 140px;
+
+      &:focus {
+        border-color: #{$accent-color};
+        box-shadow: 0 0 0 3px #{$accent-light}, 0 2px 6px rgba(0, 0, 0, 0.04);
+      }
+    }
+  }
+
+  .setting-action {
+    --border-radius: #{$border-radius};
+    --padding-start: 0.75rem;
+    --padding-end: 0.75rem;
+    --min-height: 40px;
+    --color: #{$accent-color};
+    --border-color: #{$accent-color};
+    border: 1px solid #{$accent-color};
+
+    &:hover {
+      --background: #{$accent-color};
+      --color: white;
+    }
+  }
+
+  .setting-toggle {
+    --handle-background: #{$accent-color};
+    --handle-background-checked: #{$accent-color};
+    --background-checked: rgba(99, 102, 241, 0.2);
+  }
+}
+
+// Account Actions
+.account-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 3rem;
+
+  .action-button {
+    --border-radius: #{$border-radius};
+    --padding-start: 1.5rem;
+    --padding-end: 1.5rem;
+    --min-height: 48px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: none;
+    border: 2px solid;
+    transition: all $transition-speed ease;
+
+    &.export-button {
+      --color: #{$warning-color};
+      --border-color: #{$warning-color};
+
+      &:hover {
+        --background: #{$warning-color};
+        --color: white;
+        box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+      }
+    }
+
+    &.delete-button {
+      --color: #{$error-color};
+      --border-color: #{$error-color};
+
+      &:hover {
+        --background: #{$error-color};
+        --color: white;
+        box-shadow: 0 6px 16px rgba(239, 68, 68, 0.25);
+      }
+    }
+
+    ion-icon {
+      font-size: 18px;
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+// App Info
+.app-info {
+  text-align: center;
+  padding: 2rem 0;
+  border-top: 1px solid #{$border-color};
+
+  .app-version {
+    font-size: 0.9rem;
+    color: #{$text-muted};
+    margin: 0 0 0.5rem;
+    font-weight: 500;
+  }
+
+  .app-copyright {
+    font-size: 0.8rem;
+    color: #{$text-light};
+    margin: 0;
+  }
+}
+
+// Responsive Design
+@media (max-width: 576px) {
+  .settings-container {
+    padding: 0.75rem;
+  }
+
+  .welcome-section {
+    padding: 1.5rem 0 2rem;
+
+    .welcome-title {
+      font-size: 2rem;
+    }
+
+    .welcome-subtitle {
+      font-size: 1rem;
+    }
+  }
+
+  .settings-section {
+    margin-bottom: 1.5rem;
+
+    .section-header {
+      padding: 1rem;
+
+      .section-title {
+        font-size: 1.1rem;
+      }
+    }
+
+    .section-content {
+      padding: 1rem;
+    }
+  }
+
+  .setting-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    .setting-control {
+      width: 100%;
+
+      .payment-select,
+      .language-select {
+        width: 100%;
+        min-width: unset;
+      }
+    }
+
+    .setting-action {
+      align-self: flex-end;
+    }
+  }
+
+  .account-actions {
+    gap: 0.75rem;
+  }
+}
+
+// Dark Mode Support
+:host-context(.dark) {
+  .professional-header {
+    --background: #{$secondary-color};
+    --border-bottom: 1px solid #2d3e4e;
+  }
+
+  .professional-settings {
+    --background: linear-gradient(135deg, #{$secondary-color} 0%, #{$primary-color} 100%);
+  }
+
+  .welcome-title {
+    color: #{$accent-light};
+  }
+
+  .welcome-subtitle {
+    color: #{$text-muted};
+  }
+
+  .settings-section {
+    --background: #{$secondary-color};
+    border-color: #2d3e4e;
+
+    .section-header {
+      border-bottom-color: #2d3e4e;
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .section-title {
+      color: #{$accent-light};
+    }
+  }
+
+  .setting-item {
+    border-bottom-color: #2d3e4e;
+
+    .setting-name {
+      color: #{$accent-light};
+    }
+
+    .setting-description {
+      color: #{$text-muted};
+    }
+
+    .payment-select,
+    .language-select {
+      --background: #{$secondary-color};
+      border-color: #2d3e4e;
+      background: #{$secondary-color};
+      --color: #{$accent-light};
+    }
+  }
+
+  .app-info {
+    border-top-color: #2d3e4e;
+
+    .app-version {
+      color: #{$text-muted};
+    }
+
+    .app-copyright {
+      color: #{$text-light};
+    }
+  }
+}
+
+// Animations
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.settings-section {
+  animation: slideInUp 0.4s ease-out;
+
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+  &:nth-child(5) { animation-delay: 0.5s; }
+}

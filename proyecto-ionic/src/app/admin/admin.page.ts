@@ -1,0 +1,439 @@
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { IonicModule, ToastController } from '@ionic/angular';
+import { Router } from '@angular/router';
+import { Chart, registerables } from 'chart.js';
+import { ReservationService } from '../services/reservation.service';
+import { InventoryService } from '../services/inventory.service';
+import { MenuService } from '../services/menu.service';
+import { Auth } from '../services/auth';
+import { Observable } from 'rxjs';
+
+Chart.register(...registerables);
+
+@Component({
+  selector: 'app-admin',
+  standalone: true,
+  imports: [CommonModule, FormsModule, IonicModule],
+  templateUrl: './admin.page.html',
+  styleUrls: ['./admin.page.scss'],
+})
+export class AdminPage implements OnInit, OnDestroy {
+
+  @ViewChild('incomeChart', { static: true }) incomeChartRef!: ElementRef;
+  @ViewChild('productsChart', { static: true }) productsChartRef!: ElementRef;
+
+  totalIncome: number = 0;
+  approvedReservationsCount: number = 0;
+  totalOwed: number = 0;
+  reservations$: Observable<any[]> | null = null;
+  inventory$: Observable<any[]> | null = null;
+  orderQuantities: { [key: string]: number } = {};
+  incomeChartInstance: Chart | null = null;
+  productsChartInstance: Chart | null = null;
+  orderingInProgress: { [key: string]: boolean } = {};
+  newProduct: any = { name: '', category: 'dish', stock: 0, purchasePrice: 0, sellingPrice: 0 };
+
+  private readonly OWED_STORAGE_KEY = 'admin_total_owed';
+
+  constructor(
+    private reservationService: ReservationService,
+    private inventoryService: InventoryService,
+    private menuService: MenuService,
+    private authService: Auth,
+    private router: Router,
+    private toastCtrl: ToastController
+  ) { }
+
+  ngOnInit() {
+    this.reservations$ = this.reservationService.getAllReservations();
+    this.inventory$ = this.inventoryService.getInventory();
+
+    // Load total owed from localStorage
+    this.loadTotalOwed();
+
+    // Initialize sample data if needed
+    this.initializeSampleData();
+
+    this.calculateTotalIncome();
+    this.createIncomeChart();
+    this.createProductsChart();
+  }
+
+  private initializeSampleData() {
+    // Subscribe to check if we have inventory data, if not, initialize inventory for all menu items
+    if (this.inventory$) {
+      this.inventory$.subscribe(inventory => {
+        if (!inventory || inventory.length === 0) {
+          // Get all menu items and create inventory entries for them
+          const menuItems = this.menuService.getMenuItems();
+
+          menuItems.forEach((menuItem, index) => {
+            const inventoryItem = {
+              id: menuItem.id,
+              name: menuItem.name,
+              stock: Math.floor(Math.random() * 100) + 20, // Random stock between 20-120
+              purchasePrice: Math.floor(menuItem.price * 0.6), // Purchase price is 60% of selling price
+              sellingPrice: menuItem.price,
+              category: menuItem.category
+            };
+
+            this.inventoryService.updateInventoryItem(inventoryItem.id, inventoryItem);
+          });
+        }
+      });
+    }
+  }
+
+  calculateTotalIncome() {
+    this.reservations$?.subscribe(reservations => {
+      const approvedReservations = reservations.filter(res => res.status === 'approved');
+      this.approvedReservationsCount = approvedReservations.length;
+      this.totalIncome = approvedReservations.reduce((sum, res) => sum + res.total, 0);
+      this.updateIncomeChart();
+    });
+  }
+
+  approveReservation(id: string) {
+    this.reservationService.updateReservationStatus(id, 'approved', new Date());
+    // Recalculate totals after approval
+    setTimeout(() => this.calculateTotalIncome(), 100);
+  }
+
+  rejectReservation(id: string) {
+    this.reservationService.updateReservationStatus(id, 'rejected');
+  }
+
+  createIncomeChart() {
+    // Create pie chart for monthly income over last 12 months
+    const monthNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const currentDate = new Date();
+    const labels = [];
+    const data = [];
+
+    // Generate last 12 months
+    for (let i = 11; i >= 0; i--) {
+      const date = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+      const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      labels.push(monthNames[date.getMonth()]);
+      data.push(Math.floor(Math.random() * 50000) + 10000); // Sample data
+    }
+
+    // Find max value and make it larger
+    const maxValue = Math.max(...data);
+    const maxIndex = data.indexOf(maxValue);
+    data[maxIndex] = maxValue * 1.5; // Make the highest month 50% larger
+
+    this.incomeChartInstance = new Chart(this.incomeChartRef.nativeElement, {
+      type: 'pie',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: data,
+          backgroundColor: [
+            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40',
+            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'
+          ],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `$${context.parsed.toLocaleString()}`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  updateIncomeChart() {
+    // Update chart with real data from approved reservations
+    if (this.incomeChartInstance && this.reservations$) {
+      this.reservations$.subscribe(reservations => {
+        const approvedReservations = reservations.filter(res => res.status === 'approved');
+
+        // Group by month
+        const monthData: { [key: string]: number } = {};
+        approvedReservations.forEach(res => {
+          const date = new Date(res.date);
+          const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+          monthData[monthKey] = (monthData[monthKey] || 0) + res.total;
+        });
+
+        // Create labels for last 12 months
+        const monthNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        const currentDate = new Date();
+        const labels = [];
+        const data = [];
+
+        for (let i = 11; i >= 0; i--) {
+          const date = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+          const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+          labels.push(monthNames[date.getMonth()]);
+          data.push(monthData[monthKey] || 0);
+        }
+
+        // Make the highest month larger
+        const maxValue = Math.max(...data);
+        if (maxValue > 0) {
+          const maxIndex = data.indexOf(maxValue);
+          data[maxIndex] = maxValue * 1.5;
+        }
+
+        if (this.incomeChartInstance && this.incomeChartInstance.data) {
+          this.incomeChartInstance.data.labels = labels;
+          this.incomeChartInstance.data.datasets[0].data = data;
+          this.incomeChartInstance.update();
+        }
+      });
+    }
+  }
+
+  createProductsChart() {
+    // Create pie chart for best-selling products
+    this.productsChartInstance = new Chart(this.productsChartRef.nativeElement, {
+      type: 'pie',
+      data: {
+        labels: ['Bandeja Paisa', 'Ajiaco', 'Café', 'Cerveza', 'Sancocho'],
+        datasets: [{
+          data: [45, 25, 15, 10, 5], // Sample data - will be updated with real data
+          backgroundColor: [
+            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'
+          ],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `${context.label}: ${context.parsed}%`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    this.updateProductsChart();
+  }
+
+  updateProductsChart() {
+    // Update with real product sales data
+    if (this.productsChartInstance && this.reservations$) {
+      this.reservations$.subscribe(reservations => {
+        const approvedReservations = reservations.filter(res => res.status === 'approved');
+
+        // Count product sales
+        const productSales: { [key: string]: number } = {};
+        approvedReservations.forEach(res => {
+          res.items.forEach((item: any) => {
+            const productName = item.menuItem.name;
+            productSales[productName] = (productSales[productName] || 0) + item.quantity;
+          });
+        });
+
+        // Get top 5 products
+        const sortedProducts = Object.entries(productSales)
+          .sort(([,a], [,b]) => b - a)
+          .slice(0, 5);
+
+        if (sortedProducts.length > 0) {
+          const labels = sortedProducts.map(([name]) => name);
+          const data = sortedProducts.map(([, count]) => count);
+
+          if (this.productsChartInstance && this.productsChartInstance.data) {
+            this.productsChartInstance.data.labels = labels;
+            this.productsChartInstance.data.datasets[0].data = data;
+            this.productsChartInstance.update();
+          }
+        }
+      });
+    }
+  }
+
+  async orderProduct(item: any, quantity: number) {
+    if (quantity <= 0) {
+      const toast = await this.toastCtrl.create({
+        message: 'Cantidad debe ser mayor a 0',
+        duration: 2000,
+        color: 'warning'
+      });
+      toast.present();
+      return;
+    }
+
+    // Set loading state
+    this.orderingInProgress[item.id] = true;
+
+    const cost = item.purchasePrice * quantity;
+
+    try {
+      // Add expense to the expenses table
+      await this.inventoryService.addExpense({
+        date: new Date(),
+        amount: cost,
+        description: `Pedido de ${quantity} ${item.name} - $${cost.toLocaleString()}`
+      });
+
+      // Update inventory stock
+      await this.inventoryService.updateInventoryItem(item.id, { stock: item.stock + quantity });
+
+      // Add to total owed
+      this.totalOwed += cost;
+      this.saveTotalOwed();
+
+      // Clear the quantity input
+      delete this.orderQuantities[item.id];
+
+      const toast = await this.toastCtrl.create({
+        message: `Pedido realizado: ${quantity} ${item.name} por $${cost.toLocaleString()}`,
+        duration: 3000,
+        color: 'success'
+      });
+      toast.present();
+    } catch (error) {
+      const toast = await this.toastCtrl.create({
+        message: 'Error al procesar el pedido',
+        duration: 2000,
+        color: 'danger'
+      });
+      toast.present();
+    } finally {
+      // Clear loading state
+      delete this.orderingInProgress[item.id];
+    }
+  }
+
+  async updatePrice(item: any, newPrice: number) {
+    await this.inventoryService.updateInventoryItem(item.id, { sellingPrice: newPrice });
+    const toast = await this.toastCtrl.create({
+      message: 'Precio actualizado',
+      duration: 2000,
+      color: 'success'
+    });
+    toast.present();
+  }
+
+  async addProduct() {
+    if (!this.newProduct.name || !this.newProduct.stock || !this.newProduct.purchasePrice || !this.newProduct.sellingPrice) {
+      const toast = await this.toastCtrl.create({
+        message: 'Completa todos los campos',
+        duration: 2000,
+        color: 'warning'
+      });
+      toast.present();
+      return;
+    }
+
+    const product = {
+      id: Date.now().toString(),
+      name: this.newProduct.name,
+      category: this.newProduct.category,
+      stock: this.newProduct.stock,
+      purchasePrice: this.newProduct.purchasePrice,
+      sellingPrice: this.newProduct.sellingPrice
+    };
+
+    await this.inventoryService.addInventoryItem(product);
+
+    // Reset form
+    this.newProduct = { name: '', category: 'dish', stock: 0, purchasePrice: 0, sellingPrice: 0 };
+
+    const toast = await this.toastCtrl.create({
+      message: 'Producto agregado exitosamente',
+      duration: 2000,
+      color: 'success'
+    });
+    toast.present();
+  }
+
+  async deleteProduct(id: string) {
+    await this.inventoryService.deleteInventoryItem(id);
+    const toast = await this.toastCtrl.create({
+      message: 'Producto eliminado',
+      duration: 2000,
+      color: 'success'
+    });
+    toast.present();
+  }
+
+  private loadTotalOwed() {
+    const stored = localStorage.getItem(this.OWED_STORAGE_KEY);
+    this.totalOwed = stored ? parseFloat(stored) : 0;
+  }
+
+  private saveTotalOwed() {
+    localStorage.setItem(this.OWED_STORAGE_KEY, this.totalOwed.toString());
+  }
+
+  async payDebts() {
+    if (this.totalOwed > 0) {
+      this.totalOwed = 0;
+      this.saveTotalOwed();
+      const toast = await this.toastCtrl.create({
+        message: 'Deudas pagadas exitosamente',
+        duration: 2000,
+        color: 'success'
+      });
+      toast.present();
+    }
+  }
+
+  getPendingReservationsCount(): number {
+    let count = 0;
+    if (this.reservations$) {
+      this.reservations$.subscribe(reservations => {
+        count = reservations.filter(res => res.status === 'pending').length;
+      });
+    }
+    return count;
+  }
+
+  getPendingReservations(): any[] {
+    let pendingReservations: any[] = [];
+    if (this.reservations$) {
+      this.reservations$.subscribe(reservations => {
+        pendingReservations = reservations.filter(res => res.status === 'pending');
+      });
+    }
+    return pendingReservations;
+  }
+
+  async logout() {
+    await this.authService.logout();
+    const toast = await this.toastCtrl.create({
+      message: 'Sesión cerrada',
+      duration: 2000,
+      color: 'primary'
+    });
+    toast.present();
+    this.router.navigate(['/login']);
+  }
+
+  ngOnDestroy(): void {
+    // Clean up charts to prevent memory leaks
+    if (this.incomeChartInstance) {
+      this.incomeChartInstance.destroy();
+    }
+    if (this.productsChartInstance) {
+      this.productsChartInstance.destroy();
+    }
+  }
+
+}

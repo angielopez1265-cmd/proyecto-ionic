@@ -1,0 +1,204 @@
+<ion-header [translucent]="true" class="professional-header">
+  <ion-toolbar class="toolbar-modern">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">Nueva Reserva</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="logout-button" (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="professional-reservation" [fullscreen]="true">
+  <div class="reservation-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <div class="welcome-icon">
+        <ion-icon name="restaurant-outline"></ion-icon>
+      </div>
+      <h1 class="welcome-title">Crear Nueva Reserva</h1>
+      <p class="welcome-subtitle">Completa los detalles para tu experiencia culinaria</p>
+    </div>
+
+    <form (ngSubmit)="submitReservation()">
+      <!-- Date and Time Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <h3 class="section-title">Fecha y Hora</h3>
+        </div>
+        <div class="section-content">
+          <div class="datetime-card">
+            <div class="input-group">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <ion-datetime
+                [(ngModel)]="dateTime"
+                name="dateTime"
+                displayFormat="DD/MM/YYYY HH:mm"
+                pickerFormat="DD ddd MMM YYYY HH:mm"
+                [min]="minDate"
+                placeholder="Selecciona fecha y hora"
+                class="datetime-input">
+              </ion-datetime>
+            </div>
+          </div>
+
+          <div class="guests-card">
+            <div class="input-group">
+              <ion-icon name="people-outline"></ion-icon>
+              <ion-input
+                type="number"
+                [(ngModel)]="numberOfPeople"
+                name="numberOfPeople"
+                min="1"
+                max="20"
+                placeholder="Número de personas"
+                class="guests-input">
+              </ion-input>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Selection Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <ion-icon name="restaurant-outline"></ion-icon>
+          <h3 class="section-title">Selecciona tu Menú</h3>
+        </div>
+        <div class="section-content">
+          <div class="category-selector">
+            <ion-segment [(ngModel)]="selectedCategory" name="category" (ionChange)="changeCategory($event)">
+              <ion-segment-button value="dishes">
+                <ion-icon name="restaurant-outline"></ion-icon>
+                <ion-label>Platos</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="drinks">
+                <ion-icon name="wine-outline"></ion-icon>
+                <ion-label>Bebidas</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+          </div>
+
+          <div class="menu-grid">
+            <div class="menu-item-card" *ngFor="let item of filteredMenuItems">
+              <div class="item-header">
+                <h4 class="item-name">{{ item.name }}</h4>
+                <span class="item-price">${{ item.price | number:'1.0-0' }}</span>
+              </div>
+              <p class="item-description">{{ item.description }}</p>
+              <div class="item-controls">
+                <ion-button
+                  fill="outline"
+                  size="small"
+                  (click)="removeItem(item.id)"
+                  [disabled]="getItemQuantity(item.id) === 0"
+                  class="quantity-btn">
+                  <ion-icon name="remove-outline"></ion-icon>
+                </ion-button>
+                <span class="quantity">{{ getItemQuantity(item.id) }}</span>
+                <ion-button
+                  fill="solid"
+                  size="small"
+                  (click)="addItem(item.id)"
+                  class="quantity-btn">
+                  <ion-icon name="add-outline"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Selection Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <ion-icon name="grid-outline"></ion-icon>
+          <h3 class="section-title">Selecciona tu Mesa</h3>
+        </div>
+        <div class="section-content">
+          <div class="table-selector">
+            <ion-radio-group [(ngModel)]="selectedTable" name="table">
+              <div class="table-option" *ngFor="let table of tables" (click)="selectedTable = table.id">
+                <div class="table-info">
+                  <h4 class="table-name">{{ table.name }}</h4>
+                  <p class="table-details">{{ table.position }} • {{ table.capacity }} personas</p>
+                </div>
+                <ion-radio slot="end" [value]="table.id"></ion-radio>
+              </div>
+            </ion-radio-group>
+          </div>
+
+          <div class="decoration-selector">
+            <div class="input-group">
+              <ion-icon name="color-palette-outline"></ion-icon>
+              <ion-select
+                [(ngModel)]="selectedDecoration"
+                name="decoration"
+                placeholder="Decoración especial (opcional)"
+                class="decoration-input">
+                <ion-select-option *ngFor="let dec of decorations" [value]="dec">{{ dec }}</ion-select-option>
+              </ion-select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Method Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <ion-icon name="card-outline"></ion-icon>
+          <h3 class="section-title">Método de Pago</h3>
+        </div>
+        <div class="section-content">
+          <div class="payment-selector">
+            <ion-item lines="none" class="payment-item">
+              <ion-label>Método de Pago</ion-label>
+              <ion-select [(ngModel)]="paymentMethod" name="paymentMethod" placeholder="Selecciona">
+                <ion-select-option value="efectivo">Efectivo</ion-select-option>
+                <ion-select-option value="tarjeta">Tarjeta de Crédito</ion-select-option>
+                <ion-select-option value="transferencia">Transferencia</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total and Submit Section -->
+      <div class="form-section">
+        <div class="total-summary">
+          <div class="total-card">
+            <div class="total-header">
+              <h3 class="total-title">Resumen de la Reserva</h3>
+            </div>
+            <div class="total-breakdown">
+              <div class="total-row">
+                <span class="total-label">Subtotal del menú</span>
+                <span class="total-value">${{ getMenuTotal() | number:'1.0-0' }}</span>
+              </div>
+              <div class="total-row" *ngIf="selectedDecoration">
+                <span class="total-label">Decoración</span>
+                <span class="total-value">${{ getDecorationCost() | number:'1.0-0' }}</span>
+              </div>
+              <div class="total-row total-final">
+                <span class="total-label">Total</span>
+                <span class="total-value">${{ total | number:'1.0-0' }}</span>
+              </div>
+            </div>
+            <ion-button
+              expand="block"
+              type="submit"
+              class="submit-button"
+              [disabled]="!dateTime || !selectedTable || getMenuTotal() === 0">
+              <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+              Crear Reserva
+            </ion-button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</ion-content>

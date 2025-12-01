@@ -1,0 +1,6 @@
+# Ignorar caché de Angular
+.angular/cache/
+# Otros archivos comunes a ignorar
+node_modules/
+dist/
+.env

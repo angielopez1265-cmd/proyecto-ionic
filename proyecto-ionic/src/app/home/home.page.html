@@ -1,0 +1,94 @@
+
+<ion-header [translucent]="true" class="professional-header">
+  <ion-toolbar class="toolbar-modern">
+    <ion-title class="header-title">Restaurante Colombiano</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="settings-button" (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="professional-home" [fullscreen]="true">
+  <div class="content-wrapper">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <div class="welcome-icon">
+        <ion-icon name="restaurant-outline"></ion-icon>
+      </div>
+      <h1 class="welcome-title">Bienvenido</h1>
+      <p class="welcome-subtitle">Selecciona tu panel para continuar</p>
+    </div>
+
+    <!-- Role Cards -->
+    <div class="role-cards">
+      <!-- User Dashboard Card -->
+      <ion-card class="role-card user-card" *ngIf="userRole === 'user'" (click)="goToUserDashboard()">
+        <div class="card-icon-wrapper user-gradient">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <ion-card-header>
+          <ion-card-title class="role-title">Panel de Usuario</ion-card-title>
+          <ion-card-subtitle class="role-subtitle">Gestiona tus reservas y perfil</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="card-features">
+            <div class="feature-item">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>Crear reservas</span>
+            </div>
+            <div class="feature-item">
+              <ion-icon name="list-outline"></ion-icon>
+              <span>Ver historial</span>
+            </div>
+            <div class="feature-item">
+              <ion-icon name="person-circle-outline"></ion-icon>
+              <span>Editar perfil</span>
+            </div>
+          </div>
+          <ion-button expand="block" class="access-button" fill="clear">
+            Acceder
+            <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Admin Dashboard Card -->
+      <ion-card class="role-card admin-card" *ngIf="userRole === 'admin'" (click)="goToAdminDashboard()">
+        <div class="card-icon-wrapper admin-gradient">
+          <ion-icon name="settings-outline"></ion-icon>
+        </div>
+        <ion-card-header>
+          <ion-card-title class="role-title">Panel de Administrador</ion-card-title>
+          <ion-card-subtitle class="role-subtitle">Gestiona el restaurante y operaciones</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="card-features">
+            <div class="feature-item">
+              <ion-icon name="restaurant-outline"></ion-icon>
+              <span>Gestionar menú</span>
+            </div>
+            <div class="feature-item">
+              <ion-icon name="clipboard-outline"></ion-icon>
+              <span>Ver reservas</span>
+            </div>
+            <div class="feature-item">
+              <ion-icon name="stats-chart-outline"></ion-icon>
+              <span>Reportes</span>
+            </div>
+          </div>
+          <ion-button expand="block" class="access-button" fill="clear">
+            Acceder
+            <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer-section">
+      <p class="footer-text">Restaurante Colombiano © 2024</p>
+    </div>
+  </div>
+</ion-content>
