@@ -144,6 +144,95 @@
         </ng-template>
       </div>
 
+      <!-- Search and Filter Reservations -->
+      <div class="reservations-search-section">
+        <div class="section-header">
+          <h3 class="section-title">Buscar Reservas</h3>
+          <span class="section-count">{{ filteredReservations.length }} reservas encontradas</span>
+        </div>
+
+        <div class="search-filters">
+          <ion-item class="search-input">
+            <ion-label position="stacked">Buscar reservas</ion-label>
+            <ion-input
+              [(ngModel)]="searchTerm"
+              placeholder="Buscar por fecha, hora, mesa, usuario..."
+              (ionInput)="filterReservations()">
+            </ion-input>
+            <ion-icon name="search-outline" slot="start"></ion-icon>
+          </ion-item>
+
+          <ion-item class="filter-select">
+            <ion-label position="stacked">Filtrar por estado</ion-label>
+            <ion-select
+              [(ngModel)]="statusFilter"
+              placeholder="Todos los estados"
+              (ionChange)="filterReservations()">
+              <ion-select-option value="all">Todos</ion-select-option>
+              <ion-select-option value="pending">Pendientes</ion-select-option>
+              <ion-select-option value="approved">Aprobadas</ion-select-option>
+              <ion-select-option value="rejected">Rechazadas</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </div>
+
+        <div class="filtered-reservations-list" *ngIf="filteredReservations.length > 0; else noFilteredReservations">
+          <div class="reservation-item" *ngFor="let res of filteredReservations">
+            <div class="reservation-info">
+              <div class="reservation-date">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>{{ res.date | date:'dd/MM/yyyy' }} - {{ res.time }}</span>
+              </div>
+              <div class="reservation-details">
+                <span class="detail-item">
+                  <ion-icon name="people-outline"></ion-icon>
+                  {{ res.numberOfPeople }} personas
+                </span>
+                <span class="detail-item">
+                  <ion-icon name="restaurant-outline"></ion-icon>
+                  Mesa {{ res.table }}
+                </span>
+                <span class="detail-item price">
+                  <ion-icon name="cash-outline"></ion-icon>
+                  ${{ res.total | number:'1.0-0' }}
+                </span>
+                <span class="detail-item status" [class]="'status-' + res.status.toLowerCase()">
+                  {{ getStatusText(res.status) }}
+                </span>
+              </div>
+            </div>
+            <div class="reservation-actions" *ngIf="res.status.toLowerCase() === 'pending'">
+              <ion-button
+                fill="solid"
+                size="small"
+                class="approve-btn"
+                (click)="approveReservation(res.id)">
+                <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+                Aprobar
+              </ion-button>
+              <ion-button
+                fill="outline"
+                size="small"
+                class="reject-btn"
+                (click)="rejectReservation(res.id)">
+                <ion-icon slot="start" name="close-outline"></ion-icon>
+                Rechazar
+              </ion-button>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noFilteredReservations>
+          <div class="empty-state">
+            <div class="empty-icon">
+              <ion-icon name="search-outline"></ion-icon>
+            </div>
+            <h4>No se encontraron reservas</h4>
+            <p>Intenta con otros términos de búsqueda o filtros</p>
+          </div>
+        </ng-template>
+      </div>
+
       <!-- Accounts Payable -->
       <div class="accounts-section">
         <div class="section-header">

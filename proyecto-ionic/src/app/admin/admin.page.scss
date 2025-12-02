@@ -408,6 +408,85 @@ $transition-speed: 0.3s;
   }
 }
 
+// Search and Filter Reservations Section
+.reservations-search-section {
+  margin-bottom: 3rem;
+
+  .search-filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .search-input,
+    .filter-select {
+      flex: 1;
+      --background: rgba(255, 255, 255, 0.5);
+      --border-radius: #{$border-radius};
+      --border-bottom: none;
+      --padding-start: 1rem;
+      --padding-end: 1rem;
+      --min-height: 48px;
+      border: 1px solid #{$border-color};
+      border-radius: #{$border-radius};
+      background: #{$background-white};
+      font-size: 14px;
+      color: #{$text-dark};
+
+      &:focus-within {
+        border-color: #{$primary-color};
+      }
+
+      ion-icon {
+        color: #{$text-muted};
+      }
+    }
+
+    .filter-select {
+      flex: 0 0 200px;
+
+      @media (max-width: 768px) {
+        flex: 1;
+      }
+    }
+  }
+
+  .filtered-reservations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .reservation-item {
+    .detail-item.status {
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+
+      &.status-pending {
+        background: rgba(184, 134, 11, 0.1);
+        color: #{$warning-color};
+      }
+
+      &.status-approved {
+        background: rgba(139, 111, 71, 0.1);
+        color: #{$success-color};
+      }
+
+      &.status-rejected {
+        background: rgba(160, 82, 45, 0.1);
+        color: #{$error-color};
+      }
+    }
+  }
+}
+
 // Accounts Section
 .accounts-section {
   margin-bottom: 3rem;

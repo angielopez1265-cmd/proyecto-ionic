@@ -34,6 +34,10 @@ export class HomePage implements OnInit {
     this.router.navigate(['/admin']);
   }
 
+  goToCreateReservation() {
+    this.router.navigate(['/tabs/reservation']);
+  }
+
   logout() {
     this.authService.logout();
     this.router.navigate(['/login']);

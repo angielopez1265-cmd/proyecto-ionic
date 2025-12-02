@@ -31,6 +31,9 @@ export class AdminPage implements OnInit, OnDestroy {
   inventory$: Observable<any[]> | null = null;
   allReservations: any[] = [];
   pendingReservations: any[] = [];
+  filteredReservations: any[] = [];
+  searchTerm: string = '';
+  statusFilter: string = 'all';
   orderQuantities: { [key: string]: number } = {};
   incomeChartInstance: Chart | null = null;
   productsChartInstance: Chart | null = null;
@@ -56,6 +59,7 @@ export class AdminPage implements OnInit, OnDestroy {
     this.reservations$.subscribe(reservations => {
       this.allReservations = reservations;
       this.pendingReservations = reservations.filter(res => res.status === 'pending');
+      this.filterReservations();
     });
 
     // Load total owed from localStorage
@@ -503,6 +507,39 @@ export class AdminPage implements OnInit, OnDestroy {
 
   getPendingReservations(): any[] {
     return this.pendingReservations;
+  }
+
+  filterReservations() {
+    let filtered = [...this.allReservations];
+
+    // Filter by status
+    if (this.statusFilter !== 'all') {
+      filtered = filtered.filter(res => res.status === this.statusFilter);
+    }
+
+    // Filter by search term
+    if (this.searchTerm.trim()) {
+      const term = this.searchTerm.toLowerCase().trim();
+      filtered = filtered.filter(res =>
+        res.date.toLowerCase().includes(term) ||
+        res.time.toLowerCase().includes(term) ||
+        res.table.toString().toLowerCase().includes(term) ||
+        res.userId.toLowerCase().includes(term) ||
+        res.numberOfPeople.toString().includes(term) ||
+        res.total.toString().includes(term)
+      );
+    }
+
+    this.filteredReservations = filtered;
+  }
+
+  getStatusText(status: string): string {
+    switch (status) {
+      case 'pending': return 'Pendiente';
+      case 'approved': return 'Aprobada';
+      case 'rejected': return 'Rechazada';
+      default: return status;
+    }
   }
 
   async logout() {
