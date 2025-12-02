@@ -1,34 +1,33 @@
-<ion-header [translucent]="true" class="professional-header">
-  <ion-toolbar class="toolbar-modern">
+<ion-header [translucent]="true" class="cafe-header">
+  <ion-toolbar class="toolbar-cafe">
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/" text=""></ion-back-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="professional-login" [fullscreen]="true">
-  <!-- Redesigned login layout with centered, symmetric design -->
-  <div class="login-container">
-    <!-- Logo Section - Centered -->
+<ion-content class="cafe-login" [fullscreen]="true">
+  <div class="login-wrapper">
+    <!-- Logo Section - Centrado -->
     <div class="logo-section">
       <div class="logo-circle">
         <ion-icon name="restaurant-outline"></ion-icon>
       </div>
-      <h1 class="app-title">Restaurante Colombiano</h1>
+      <h1 class="app-title">Café Colombiano</h1>
       <p class="subtitle">Bienvenido de vuelta</p>
     </div>
 
-    <!-- Login Form - Centered -->
+    <!-- Login Form - Centrado -->
     <form (ngSubmit)="onLogin()" class="login-form">
       <!-- Email Input -->
       <div class="form-group">
-        <ion-item class="modern-input">
+        <ion-item class="cafe-input">
           <ion-icon slot="start" name="mail"></ion-icon>
-          <ion-input 
-            type="email" 
+          <ion-input
+            type="email"
             placeholder="Correo electrónico"
-            [(ngModel)]="email" 
-            name="email" 
+            [(ngModel)]="email"
+            name="email"
             required>
           </ion-input>
         </ion-item>
@@ -39,19 +38,19 @@
 
       <!-- Password Input -->
       <div class="form-group">
-        <ion-item class="modern-input">
+        <ion-item class="cafe-input">
           <ion-icon slot="start" name="lock-closed"></ion-icon>
-          <ion-input 
-            type="password" 
+          <ion-input
+            type="password"
             placeholder="Contraseña"
-            [(ngModel)]="password" 
-            name="password" 
+            [(ngModel)]="password"
+            name="password"
             required>
           </ion-input>
         </ion-item>
         <div class="forgot-password">
-          <ion-button 
-            fill="clear" 
+          <ion-button
+            fill="clear"
             size="small"
             routerLink="/forgot-password">
             ¿Olvidaste tu contraseña?
@@ -66,22 +65,21 @@
       </div>
 
       <!-- Login Button -->
-      <ion-button 
-        expand="block" 
-        type="submit" 
+      <ion-button
+        expand="block"
+        type="submit"
         class="login-button"
         [disabled]="!email || !password">
         <span class="button-text">Entrar</span>
         <ion-icon slot="end" name="arrow-forward"></ion-icon>
       </ion-button>
-
     </form>
 
-    <!-- Sign Up Link - Centered -->
+    <!-- Sign Up Link - Centrado -->
     <div class="signup-section">
       <span class="signup-text">¿No tienes cuenta? </span>
-      <ion-button 
-        fill="clear" 
+      <ion-button
+        fill="clear"
         size="small"
         class="signup-link"
         routerLink="/register">

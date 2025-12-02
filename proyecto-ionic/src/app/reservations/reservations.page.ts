@@ -5,7 +5,6 @@ import { IonicModule, ToastController } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { ReservationService } from '../services/reservation.service';
 import { Auth } from '../services/auth';
-import { Reservation } from '../models/reservation.model';
 import { Observable } from 'rxjs';
 
 @Component({
@@ -120,6 +119,10 @@ export class ReservationsPage implements OnInit {
       ).length;
     });
     return count;
+  }
+
+  goToCreateReservation() {
+    this.router.navigate(['/tabs/reservation']);
   }
 
 }

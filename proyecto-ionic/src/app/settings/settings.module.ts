@@ -13,9 +13,8 @@ import { SettingsPage } from './settings.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    SettingsPageRoutingModule,
-    SettingsPage
+    SettingsPageRoutingModule
   ],
-  // SettingsPage is a standalone component and must be imported instead of declared
+  // SettingsPage is a standalone component and should not be imported here
 })
 export class SettingsPageModule {}

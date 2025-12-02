@@ -23,7 +23,30 @@
       <p class="welcome-subtitle">Completa los detalles para tu experiencia culinaria</p>
     </div>
 
-    <form (ngSubmit)="submitReservation()">
+    <!-- Pending Reservations Warning -->
+    <div class="pending-warning" *ngIf="hasPendingReservations">
+      <ion-card class="warning-card">
+        <ion-card-header>
+          <ion-card-title class="warning-title">
+            <ion-icon name="warning-outline"></ion-icon>
+            Reserva Pendiente
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Ya tienes una reserva pendiente de aprobación. No puedes crear otra hasta que sea procesada.</p>
+          <ion-button 
+            fill="outline" 
+            size="small" 
+            routerLink="/tabs/reservations"
+            class="view-reservations-btn">
+            <ion-icon slot="start" name="eye-outline"></ion-icon>
+            Ver Mis Reservas
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <form (ngSubmit)="submitReservation()" *ngIf="!hasPendingReservations">
       <!-- Date and Time Section -->
       <div class="form-section">
         <div class="section-header">
@@ -192,10 +215,14 @@
               expand="block"
               type="submit"
               class="submit-button"
-              [disabled]="!dateTime || !selectedTable || getMenuTotal() === 0">
+              [disabled]="!dateTime || !selectedTable || getMenuTotal() === 0 || hasPendingReservations">
               <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
               Crear Reserva
             </ion-button>
+            <p class="form-note" *ngIf="hasPendingReservations">
+              <ion-icon name="information-circle-outline"></ion-icon>
+              No puedes crear nuevas reservas mientras tengas una pendiente
+            </p>
           </div>
         </div>
       </div>

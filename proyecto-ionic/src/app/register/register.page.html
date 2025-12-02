@@ -5,167 +5,168 @@
 </ion-header>
 
 <ion-content class="professional-register" [fullscreen]="true">
-  <div class="register-container">
-    <!-- Logo Section -->
-    <div class="logo-section">
-      <div class="logo-circle">
-        <ion-icon name="restaurant-outline"></ion-icon>
-      </div>
-      <h1 class="app-title">Restaurante Colombiano</h1>
-      <p class="subtitle">Únete a nuestra comunidad culinaria</p>
-    </div>
-
-    <!-- Registration Form -->
-    <form (ngSubmit)="onRegister()" class="register-form">
-      <!-- Name Field -->
-      <div class="form-group">
-        <div class="modern-input">
-          <ion-icon name="person-outline"></ion-icon>
-          <ion-input
-            type="text"
-            [(ngModel)]="name"
-            name="name"
-            placeholder="Nombre"
-            required>
-          </ion-input>
+  <div class="register-wrapper">
+    <div class="register-container">
+      <!-- Logo Section -->
+      <div class="logo-section">
+        <div class="logo-circle">
+          <ion-icon name="restaurant-outline"></ion-icon>
         </div>
+        <h1 class="app-title">Café Colombiano</h1>
+        <p class="subtitle">Únete a nuestra comunidad culinaria</p>
       </div>
 
-      <!-- Last Name Field -->
-      <div class="form-group">
-        <div class="modern-input">
-          <ion-icon name="person-outline"></ion-icon>
-          <ion-input
-            type="text"
-            [(ngModel)]="lastName"
-            name="lastName"
-            placeholder="Apellido"
-            required>
-          </ion-input>
+      <!-- Registration Form -->
+      <form (ngSubmit)="onRegister()" class="register-form">
+        <!-- Name Field -->
+        <div class="form-group">
+          <div class="modern-input">
+            <ion-icon name="person-outline"></ion-icon>
+            <ion-input
+              type="text"
+              [(ngModel)]="name"
+              name="name"
+              placeholder="Nombre"
+              required>
+            </ion-input>
+          </div>
         </div>
-      </div>
 
-      <!-- Phone Field -->
-      <div class="form-group">
-        <div class="modern-input">
-          <ion-icon name="call-outline"></ion-icon>
-          <ion-input
-            type="tel"
-            [(ngModel)]="phone"
-            name="phone"
-            placeholder="Teléfono"
-            required>
-          </ion-input>
+        <!-- Last Name Field -->
+        <div class="form-group">
+          <div class="modern-input">
+            <ion-icon name="person-outline"></ion-icon>
+            <ion-input
+              type="text"
+              [(ngModel)]="lastName"
+              name="lastName"
+              placeholder="Apellido"
+              required>
+            </ion-input>
+          </div>
         </div>
-      </div>
 
-      <!-- ID Field -->
-      <div class="form-group">
-        <div class="modern-input">
-          <ion-icon name="card-outline"></ion-icon>
-          <ion-input
-            type="text"
-            [(ngModel)]="id"
-            name="id"
-            placeholder="Cédula"
-            required>
-          </ion-input>
+        <!-- Phone Field -->
+        <div class="form-group">
+          <div class="modern-input">
+            <ion-icon name="call-outline"></ion-icon>
+            <ion-input
+              type="tel"
+              [(ngModel)]="phone"
+              name="phone"
+              placeholder="Teléfono"
+              required>
+            </ion-input>
+          </div>
         </div>
-      </div>
 
-      <!-- Age Field -->
-      <div class="form-group">
-        <div class="modern-input">
-          <ion-icon name="calendar-outline"></ion-icon>
-          <ion-input
-            type="number"
-            [(ngModel)]="age"
-            name="age"
-            placeholder="Edad"
-            required>
-          </ion-input>
+        <!-- ID Field -->
+        <div class="form-group">
+          <div class="modern-input">
+            <ion-icon name="card-outline"></ion-icon>
+            <ion-input
+              type="text"
+              [(ngModel)]="id"
+              name="id"
+              placeholder="Cédula"
+              required>
+            </ion-input>
+          </div>
         </div>
-      </div>
 
-      <!-- Email Field -->
-      <div class="form-group">
-        <div class="modern-input">
-          <ion-icon name="mail-outline"></ion-icon>
-          <ion-input 
-            type="email" 
-            [(ngModel)]="email" 
-            name="email" 
-            placeholder="correo@ejemplo.com"
-            required>
-          </ion-input>
+        <!-- Age Field -->
+        <div class="form-group">
+          <div class="modern-input">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <ion-input
+              type="number"
+              [(ngModel)]="age"
+              name="age"
+              placeholder="Edad"
+              required>
+            </ion-input>
+          </div>
         </div>
-      </div>
 
-      <!-- Password Field -->
-      <div class="form-group">
-        <div class="modern-input">
-          <ion-icon name="lock-closed-outline"></ion-icon>
-          <ion-input 
-            [type]="showPassword ? 'text' : 'password'" 
-            [(ngModel)]="password" 
-            name="password" 
-            placeholder="Contraseña segura"
-            required>
-          </ion-input>
-          <ion-icon 
-            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
-            (click)="togglePasswordVisibility()"
-            class="toggle-password">
-          </ion-icon>
+        <!-- Email Field -->
+        <div class="form-group">
+          <div class="modern-input">
+            <ion-icon name="mail-outline"></ion-icon>
+            <ion-input 
+              type="email" 
+              [(ngModel)]="email" 
+              name="email" 
+              placeholder="correo@ejemplo.com"
+              required>
+            </ion-input>
+          </div>
         </div>
-      </div>
 
-      <!-- Confirm Password Field -->
-      <div class="form-group">
-        <div class="modern-input">
-          <ion-icon name="lock-closed-outline"></ion-icon>
-          <ion-input 
-            [type]="showConfirmPassword ? 'text' : 'password'" 
-            [(ngModel)]="confirmPassword" 
-            name="confirmPassword" 
-            placeholder="Confirmar contraseña"
-            required>
-          </ion-input>
-          <ion-icon 
-            [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
-            (click)="toggleConfirmPasswordVisibility()"
-            class="toggle-password">
-          </ion-icon>
+        <!-- Password Field -->
+        <div class="form-group">
+          <div class="modern-input">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input 
+              [type]="showPassword ? 'text' : 'password'" 
+              [(ngModel)]="password" 
+              name="password" 
+              placeholder="Contraseña segura"
+              required>
+            </ion-input>
+            <ion-icon 
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+              (click)="togglePasswordVisibility()"
+              class="toggle-password">
+            </ion-icon>
+          </div>
         </div>
+
+        <!-- Confirm Password Field -->
+        <div class="form-group">
+          <div class="modern-input">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input 
+              [type]="showConfirmPassword ? 'text' : 'password'" 
+              [(ngModel)]="confirmPassword" 
+              name="confirmPassword" 
+              placeholder="Confirmar contraseña"
+              required>
+            </ion-input>
+            <ion-icon 
+              [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+              (click)="toggleConfirmPasswordVisibility()"
+              class="toggle-password">
+            </ion-icon>
+          </div>
+        </div>
+
+        <!-- Terms Agreement -->
+        <div class="remember-section">
+          <ion-checkbox [(ngModel)]="termsAccepted" name="termsAccepted"></ion-checkbox>
+          <span class="remember-text">Acepto los términos y condiciones</span>
+        </div>
+
+        <!-- Register Button -->
+        <ion-button 
+          expand="block" 
+          type="submit" 
+          class="register-button"
+          [disabled]="!termsAccepted">
+          <span class="button-text">Crear Cuenta</span>
+          <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+        </ion-button>
+      </form>
+
+      <!-- Sign In Section -->
+      <div class="signin-section">
+        <span class="signin-text">¿Ya tienes cuenta?</span>
+        <ion-button 
+          fill="clear" 
+          class="signin-link"
+          routerLink="/login">
+          Inicia sesión aquí
+        </ion-button>
       </div>
-
-      <!-- Terms Agreement -->
-      <div class="remember-section">
-        <ion-checkbox [(ngModel)]="termsAccepted" name="termsAccepted"></ion-checkbox>
-        <span class="remember-text">Acepto los términos y condiciones</span>
-      </div>
-
-      <!-- Register Button -->
-      <ion-button 
-        expand="block" 
-        type="submit" 
-        class="register-button"
-        [disabled]="!termsAccepted">
-        <span class="button-text">Crear Cuenta</span>
-        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
-      </ion-button>
-    </form>
-
-
-    <!-- Sign In Section -->
-    <div class="signin-section">
-      <span class="signin-text">¿Ya tienes cuenta?</span>
-      <ion-button 
-        fill="clear" 
-        class="signin-link"
-        routerLink="/login">
-        Inicia sesión aquí
-      </ion-button>
     </div>
   </div>
 </ion-content>

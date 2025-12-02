@@ -16,9 +16,14 @@ const routes: Routes = [
         path: 'reservations',
         loadChildren: () => import('../reservations/reservations.module').then(m => m.ReservationsPageModule)
       },
+
       {
         path: 'reservation',
         loadChildren: () => import('../reservation/reservation.module').then(m => m.ReservationPageModule)
+      },
+      {
+        path: 'settings',
+        loadChildren: () => import('../settings/settings.module').then(m => m.SettingsPageModule)
       },
       {
         path: '',

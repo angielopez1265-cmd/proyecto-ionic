@@ -13,289 +13,301 @@
 </ion-header>
 
 <ion-content class="professional-admin" [fullscreen]="true">
-  <div class="admin-container">
-    <!-- Welcome Section -->
-    <div class="welcome-section">
-      <div class="welcome-icon">
-        <ion-icon name="business-outline"></ion-icon>
-      </div>
-      <h1 class="welcome-title">Panel de Administración</h1>
-      <p class="welcome-subtitle">Gestiona tu restaurante de manera eficiente</p>
-    </div>
-
-    <!-- Stats Overview -->
-    <div class="stats-overview">
-      <div class="stat-card income-card">
-        <div class="stat-icon">
-          <ion-icon name="cash-outline"></ion-icon>
+  <div class="admin-wrapper">
+    <div class="admin-container">
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <div class="welcome-icon">
+          <ion-icon name="business-outline"></ion-icon>
         </div>
-        <div class="stat-content">
-          <span class="stat-value">${{ totalIncome | number:'1.0-0' }}</span>
-          <span class="stat-label">Ingresos Totales</span>
-          <span class="stat-subtext">{{ approvedReservationsCount }} reservas aprobadas</span>
-        </div>
+        <h1 class="welcome-title">Panel de Administración</h1>
+        <p class="welcome-subtitle">Gestiona tu cafetería de manera eficiente</p>
       </div>
 
-      <div class="stat-card pending-card">
-        <div class="stat-icon">
-          <ion-icon name="time-outline"></ion-icon>
+      <!-- Stats Overview -->
+      <div class="stats-overview">
+        <div class="stat-card income-card">
+          <div class="stat-icon">
+            <ion-icon name="cash-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">${{ totalIncome | number:'1.0-0' }}</span>
+            <span class="stat-label">Ingresos Totales</span>
+            <span class="stat-subtext">{{ approvedReservationsCount }} reservas aprobadas</span>
+          </div>
         </div>
-        <div class="stat-content">
-          <span class="stat-value">{{ getPendingReservationsCount() }}</span>
-          <span class="stat-label">Reservas Pendientes</span>
-          <span class="stat-subtext">Requieren atención</span>
-        </div>
-      </div>
 
-      <div class="stat-card debt-card">
-        <div class="stat-icon">
-          <ion-icon name="card-outline"></ion-icon>
+        <div class="stat-card pending-card">
+          <div class="stat-icon">
+            <ion-icon name="time-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">{{ getPendingReservationsCount() }}</span>
+            <span class="stat-label">Reservas Pendientes</span>
+            <span class="stat-subtext">Requieren atención</span>
+          </div>
         </div>
-        <div class="stat-content">
-          <span class="stat-value">${{ totalOwed | number:'1.0-0' }}</span>
-          <span class="stat-label">Cuentas por Pagar</span>
-          <span class="stat-subtext">Total pendiente</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- Charts Section -->
-    <div class="charts-section">
-      <div class="chart-card">
-        <div class="chart-header">
-          <h3 class="chart-title">Ingresos por Mes</h3>
-          <span class="chart-subtitle">Últimos 12 meses</span>
-        </div>
-        <div class="chart-container">
-          <canvas #incomeChart></canvas>
+        <div class="stat-card debt-card">
+          <div class="stat-icon">
+            <ion-icon name="card-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">${{ totalOwed | number:'1.0-0' }}</span>
+            <span class="stat-label">Cuentas por Pagar</span>
+            <span class="stat-subtext">Total pendiente</span>
+          </div>
         </div>
       </div>
 
-      <div class="chart-card">
-        <div class="chart-header">
-          <h3 class="chart-title">Productos Más Vendidos</h3>
-          <span class="chart-subtitle">Análisis de ventas</span>
+      <!-- Charts Section -->
+      <div class="charts-section">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Ingresos por Mes</h3>
+            <span class="chart-subtitle">Últimos 12 meses</span>
+          </div>
+          <div class="chart-container">
+            <canvas #incomeChart></canvas>
+          </div>
         </div>
-        <div class="chart-container">
-          <canvas #productsChart></canvas>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Productos Más Vendidos</h3>
+            <span class="chart-subtitle">Análisis de ventas</span>
+          </div>
+          <div class="chart-container">
+            <canvas #productsChart></canvas>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Pending Reservations -->
-    <div class="reservations-section">
-      <div class="section-header">
-        <h3 class="section-title">Reservas Pendientes</h3>
-        <span class="section-count">{{ getPendingReservationsCount() }} pendientes</span>
-      </div>
+      <!-- Pending Reservations -->
+      <div class="reservations-section">
+        <div class="section-header">
+          <h3 class="section-title">Reservas Pendientes</h3>
+          <span class="section-count">{{ getPendingReservationsCount() }} pendientes</span>
+        </div>
 
-      <div class="reservations-list" *ngIf="getPendingReservations().length > 0; else noPendingReservations">
-        <div class="reservation-item" *ngFor="let res of getPendingReservations() | slice:0:5">
-          <div class="reservation-info">
-            <div class="reservation-date">
-              <ion-icon name="calendar-outline"></ion-icon>
-              <span>{{ res.date | date:'dd/MM/yyyy' }} - {{ res.time }}</span>
+        <div class="reservations-list" *ngIf="getPendingReservations().length > 0; else noPendingReservations">
+          <div class="reservation-item" *ngFor="let res of getPendingReservations() | slice:0:5">
+            <div class="reservation-info">
+              <div class="reservation-date">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>{{ res.date | date:'dd/MM/yyyy' }} - {{ res.time }}</span>
+              </div>
+              <div class="reservation-details">
+                <span class="detail-item">
+                  <ion-icon name="people-outline"></ion-icon>
+                  {{ res.numberOfPeople }} personas
+                </span>
+                <span class="detail-item">
+                  <ion-icon name="restaurant-outline"></ion-icon>
+                  Mesa {{ res.table }}
+                </span>
+                <span class="detail-item price">
+                  <ion-icon name="cash-outline"></ion-icon>
+                  ${{ res.total | number:'1.0-0' }}
+                </span>
+              </div>
             </div>
-            <div class="reservation-details">
-              <span class="detail-item">
-                <ion-icon name="people-outline"></ion-icon>
-                {{ res.numberOfPeople }} personas
-              </span>
-              <span class="detail-item">
-                <ion-icon name="restaurant-outline"></ion-icon>
-                Mesa {{ res.table }}
-              </span>
-              <span class="detail-item price">
-                <ion-icon name="cash-outline"></ion-icon>
-                ${{ res.total | number:'1.0-0' }}
-              </span>
-            </div>
-          </div>
-          <div class="reservation-actions">
-            <ion-button
-              fill="solid"
-              size="small"
-              class="approve-btn"
-              (click)="approveReservation(res.id)">
-              <ion-icon slot="start" name="checkmark-outline"></ion-icon>
-              Aprobar
-            </ion-button>
-            <ion-button
-              fill="outline"
-              size="small"
-              class="reject-btn"
-              (click)="rejectReservation(res.id)">
-              <ion-icon slot="start" name="close-outline"></ion-icon>
-              Rechazar
-            </ion-button>
-          </div>
-        </div>
-      </div>
-
-      <ng-template #noPendingReservations>
-        <div class="empty-state">
-          <div class="empty-icon">
-            <ion-icon name="checkmark-circle-outline"></ion-icon>
-          </div>
-          <h4>No hay reservas pendientes</h4>
-          <p>Todas las reservas han sido procesadas</p>
-        </div>
-      </ng-template>
-    </div>
-
-    <!-- Accounts Payable -->
-    <div class="accounts-section">
-      <div class="section-header">
-        <h3 class="section-title">Cuentas por Pagar</h3>
-      </div>
-
-      <div class="accounts-card">
-        <div class="accounts-info">
-          <div class="amount-display">
-            <span class="amount-label">Total a Pagar</span>
-            <span class="amount-value">${{ totalOwed | number:'1.0-0' }}</span>
-          </div>
-          <p class="accounts-description">Pago de proveedores y gastos operativos</p>
-        </div>
-        <div class="accounts-actions">
-          <ion-button
-            expand="block"
-            class="pay-button"
-            [disabled]="totalOwed === 0"
-            (click)="payDebts()">
-            <ion-icon slot="start" name="card-outline"></ion-icon>
-            Pagar Ahora
-          </ion-button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Add Product Section -->
-    <div class="add-product-section">
-      <div class="section-header">
-        <h3 class="section-title">Agregar Producto</h3>
-      </div>
-      <div class="section-content">
-        <form (ngSubmit)="addProduct()" class="add-product-form">
-          <div class="form-row">
-            <ion-input
-              [(ngModel)]="newProduct.name"
-              name="name"
-              placeholder="Nombre del producto"
-              class="product-input"
-              required>
-            </ion-input>
-            <ion-select
-              [(ngModel)]="newProduct.category"
-              name="category"
-              placeholder="Categoría"
-              class="product-input">
-              <ion-select-option value="dish">Plato</ion-select-option>
-              <ion-select-option value="drink">Bebida</ion-select-option>
-              <ion-select-option value="other">Otro</ion-select-option>
-            </ion-select>
-          </div>
-          <div class="form-row">
-            <ion-input
-              [(ngModel)]="newProduct.stock"
-              name="stock"
-              type="number"
-              placeholder="Stock inicial"
-              class="product-input"
-              required>
-            </ion-input>
-            <ion-input
-              [(ngModel)]="newProduct.purchasePrice"
-              name="purchasePrice"
-              type="number"
-              placeholder="Precio de compra"
-              class="product-input"
-              required>
-            </ion-input>
-            <ion-input
-              [(ngModel)]="newProduct.sellingPrice"
-              name="sellingPrice"
-              type="number"
-              placeholder="Precio de venta"
-              class="product-input"
-              required>
-            </ion-input>
-          </div>
-          <ion-button
-            type="submit"
-            expand="block"
-            class="add-product-btn"
-            [disabled]="!newProduct.name || !newProduct.stock || !newProduct.purchasePrice || !newProduct.sellingPrice">
-            <ion-icon slot="start" name="add-circle-outline"></ion-icon>
-            Agregar Producto
-          </ion-button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Inventory Management -->
-    <div class="inventory-section">
-      <div class="section-header">
-        <h3 class="section-title">Gestión de Inventario</h3>
-        <span class="section-count">{{ (inventory$ | async)?.length || 0 }} productos</span>
-      </div>
-
-      <div class="inventory-list" *ngIf="inventory$ | async as inventory">
-        <div class="inventory-item" *ngFor="let item of inventory">
-          <div class="item-info">
-            <h4 class="item-name">{{ item.name }}</h4>
-            <div class="item-details">
-              <span class="detail">
-                <ion-icon name="cube-outline"></ion-icon>
-                Stock: {{ item.stock }}
-              </span>
-              <span class="detail">
-                <ion-icon name="trending-down-outline"></ion-icon>
-                Compra: ${{ item.purchasePrice | number:'1.0-0' }}
-              </span>
-              <span class="detail">
-                <ion-icon name="trending-up-outline"></ion-icon>
-                Venta: ${{ item.sellingPrice | number:'1.0-0' }}
-              </span>
-            </div>
-          </div>
-
-          <div class="item-actions">
-            <div class="order-section">
-              <ion-input
-                type="number"
-                placeholder="Cantidad"
-                [(ngModel)]="orderQuantities[item.id]"
-                class="order-input">
-              </ion-input>
+            <div class="reservation-actions">
               <ion-button
+                fill="solid"
                 size="small"
-                class="order-btn"
-                (click)="orderProduct(item, orderQuantities[item.id] || 0)"
-                [disabled]="!orderQuantities[item.id] || orderQuantities[item.id] <= 0 || orderingInProgress[item.id]">
-                <ion-spinner *ngIf="orderingInProgress[item.id]" name="crescent" slot="start"></ion-spinner>
-                {{ orderingInProgress[item.id] ? 'Procesando...' : 'Pedir' }}
+                class="approve-btn"
+                (click)="approveReservation(res.id)">
+                <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+                Aprobar
               </ion-button>
-            </div>
-
-            <div class="price-section">
-              <ion-input
-                type="number"
-                placeholder="Nuevo precio"
-                (ionChange)="updatePrice(item, +$any($event.target).value)"
-                class="price-input">
-              </ion-input>
-            </div>
-
-            <div class="delete-section">
               <ion-button
-                size="small"
                 fill="outline"
-                color="danger"
-                class="delete-btn"
-                (click)="deleteProduct(item.id)">
-                <ion-icon name="trash-outline"></ion-icon>
+                size="small"
+                class="reject-btn"
+                (click)="rejectReservation(res.id)">
+                <ion-icon slot="start" name="close-outline"></ion-icon>
+                Rechazar
               </ion-button>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noPendingReservations>
+          <div class="empty-state">
+            <div class="empty-icon">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+            </div>
+            <h4>No hay reservas pendientes</h4>
+            <p>Todas las reservas han sido procesadas</p>
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Accounts Payable -->
+      <div class="accounts-section">
+        <div class="section-header">
+          <h3 class="section-title">Cuentas por Pagar</h3>
+        </div>
+
+        <div class="accounts-card">
+          <div class="accounts-info">
+            <div class="amount-display">
+              <span class="amount-label">Total a Pagar</span>
+              <span class="amount-value">${{ totalOwed | number:'1.0-0' }}</span>
+            </div>
+            <p class="accounts-description">Pago de proveedores y gastos operativos</p>
+          </div>
+          <div class="accounts-actions">
+            <ion-button
+              expand="block"
+              class="pay-button"
+              [disabled]="totalOwed === 0"
+              (click)="payDebts()">
+              <ion-icon slot="start" name="card-outline"></ion-icon>
+              Pagar Ahora
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Product Section -->
+      <div class="add-product-section">
+        <div class="section-header">
+          <h3 class="section-title">Agregar Producto</h3>
+        </div>
+        <div class="section-content">
+          <form (ngSubmit)="addProduct()" class="add-product-form">
+            <div class="form-row">
+              <ion-item class="product-input">
+                <ion-label position="stacked">Nombre del Producto *</ion-label>
+                <ion-input
+                  [(ngModel)]="newProduct.name"
+                  name="name"
+                  placeholder="Ej: Café americano"
+                  required>
+                </ion-input>
+              </ion-item>
+              <ion-item class="product-input">
+                <ion-label position="stacked">Categoría *</ion-label>
+                <ion-select
+                  [(ngModel)]="newProduct.category"
+                  name="category"
+                  placeholder="Selecciona una categoría">
+                  <ion-select-option value="dish">Comida</ion-select-option>
+                  <ion-select-option value="drink">Bebida</ion-select-option>
+                  <ion-select-option value="other">Otro</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </div>
+            <div class="form-row">
+              <ion-item class="product-input">
+                <ion-label position="stacked">Stock Inicial *</ion-label>
+                <ion-input
+                  [(ngModel)]="newProduct.stock"
+                  name="stock"
+                  type="number"
+                  placeholder="Cantidad en inventario"
+                  required>
+                </ion-input>
+              </ion-item>
+              <ion-item class="product-input">
+                <ion-label position="stacked">Precio de Compra *</ion-label>
+                <ion-input
+                  [(ngModel)]="newProduct.purchasePrice"
+                  name="purchasePrice"
+                  type="number"
+                  placeholder="Costo al proveedor"
+                  required>
+                </ion-input>
+              </ion-item>
+              <ion-item class="product-input">
+                <ion-label position="stacked">Precio de Venta *</ion-label>
+                <ion-input
+                  [(ngModel)]="newProduct.sellingPrice"
+                  name="sellingPrice"
+                  type="number"
+                  placeholder="Precio al cliente"
+                  required>
+                </ion-input>
+              </ion-item>
+            </div>
+            <ion-button
+              type="submit"
+              expand="block"
+              class="add-product-btn"
+              [disabled]="!newProduct.name || !newProduct.stock || !newProduct.purchasePrice || !newProduct.sellingPrice">
+              <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+              Agregar Producto
+            </ion-button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Inventory Management -->
+      <div class="inventory-section">
+        <div class="section-header">
+          <h3 class="section-title">Gestión de Inventario</h3>
+          <span class="section-count">{{ (inventory$ | async)?.length || 0 }} productos</span>
+        </div>
+
+        <div class="inventory-list" *ngIf="inventory$ | async as inventory">
+          <div class="inventory-item" *ngFor="let item of inventory">
+            <div class="item-info">
+              <h4 class="item-name">{{ item.name }}</h4>
+              <div class="item-details">
+                <span class="detail">
+                  <ion-icon name="cube-outline"></ion-icon>
+                  Stock: {{ item.stock }}
+                </span>
+                <span class="detail">
+                  <ion-icon name="trending-down-outline"></ion-icon>
+                  Compra: ${{ item.purchasePrice | number:'1.0-0' }}
+                </span>
+                <span class="detail">
+                  <ion-icon name="trending-up-outline"></ion-icon>
+                  Venta: ${{ item.sellingPrice | number:'1.0-0' }}
+                </span>
+              </div>
+            </div>
+
+            <div class="item-actions">
+              <div class="order-section">
+                <ion-input
+                  type="number"
+                  placeholder="Cantidad"
+                  [(ngModel)]="orderQuantities[item.id]"
+                  class="order-input">
+                </ion-input>
+                <ion-button
+                  size="small"
+                  class="order-btn"
+                  (click)="orderProduct(item, orderQuantities[item.id] || 0)"
+                  [disabled]="!orderQuantities[item.id] || orderQuantities[item.id] <= 0 || orderingInProgress[item.id]">
+                  <ion-spinner *ngIf="orderingInProgress[item.id]" name="crescent" slot="start"></ion-spinner>
+                  {{ orderingInProgress[item.id] ? 'Procesando...' : 'Pedir' }}
+                </ion-button>
+              </div>
+
+              <div class="price-section">
+                <ion-input
+                  type="number"
+                  placeholder="Nuevo precio"
+                  (ionChange)="updatePrice(item, +$any($event.target).value)"
+                  class="price-input">
+                </ion-input>
+              </div>
+
+              <div class="delete-section">
+                <ion-button
+                  size="small"
+                  fill="outline"
+                  color="danger"
+                  class="delete-btn"
+                  (click)="deleteProduct(item.id)">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+              </div>
             </div>
           </div>
         </div>

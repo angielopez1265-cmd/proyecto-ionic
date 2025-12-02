@@ -1,15 +1,17 @@
-$primary-color: #0f1419;
-$secondary-color: #1a2332;
-$accent-color: #6366f1;
-$accent-light: #e0e7ff;
-$text-dark: #0f1419;
-$text-light: #5a6b7a;
-$text-muted: #8a97a8;
-$border-color: #e2e8f0;
+// Café color palette
+$coffee-dark: #6F4E37;
+$coffee-medium: #9B7653;
+$coffee-light:rgb(36, 26, 16);
+$cream-light: #F5EFE7;
+$cream-white: #FFFBF7;
+$text-dark: #3E2723;
+$text-light: #795548;
+$text-muted: #A1887F;
+$border-color: #E8DCC8;
+$error-color: #EF4444;
 $success-color: #10b981;
-$error-color: #ef4444;
-$background-light: #f8fafc;
-$background-white: #ffffff;
+$background-light: #FBF9F7;
+$background-white: #FFFBF7;
 
 // Spacing & Typography
 $spacing-unit: 1rem;
@@ -21,7 +23,7 @@ $transition-speed: 0.3s;
 .professional-header {
   --background: #{$background-white};
   --border-bottom: 1px solid #{$border-color};
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(111, 78, 55, 0.08);
 }
 
 .toolbar-modern {
@@ -33,11 +35,11 @@ $transition-speed: 0.3s;
 .header-title {
   font-size: 20px;
   font-weight: 700;
-  color: #{$text-dark};
+  color: #{$coffee-dark};
 }
 
 .settings-button {
-  --color: #{$accent-color};
+  --color: #{$coffee-dark};
   --padding-start: 0.5rem;
   --padding-end: 0.5rem;
   transition: all $transition-speed ease;
@@ -47,9 +49,9 @@ $transition-speed: 0.3s;
   }
 }
 
-// Main Content - Improved spacing and symmetry
+// Main Content
 .professional-home {
-  --background: linear-gradient(135deg, #{$background-light} 0%, #{$background-white} 100%);
+  --background: linear-gradient(135deg, #{$cream-light} 0%, #{$cream-white} 100%);
 }
 
 .content-wrapper {
@@ -58,17 +60,17 @@ $transition-speed: 0.3s;
   margin: 0 auto;
 }
 
-// Modern Card Styling - Enhanced shadows and hover effects
+// Modern Card Styling
 .modern-card {
   --background: #{$background-white};
-  --box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --box-shadow: 0 2px 12px rgba(111, 78, 55, 0.1);
   border-radius: #{$border-radius-lg};
   margin-bottom: 1.5rem;
   border: 1px solid #{$border-color};
   transition: all $transition-speed ease;
 
   &:hover {
-    --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --box-shadow: 0 4px 20px rgba(111, 78, 55, 0.15);
     transform: translateY(-2px);
   }
 }
@@ -78,7 +80,7 @@ $transition-speed: 0.3s;
   --padding-end: 1.5rem;
   --padding-top: 1.5rem;
   --padding-bottom: 1rem;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(99, 102, 241, 0) 100%);
+  background: linear-gradient(135deg, rgba(155, 118, 83, 0.08) 0%, rgba(155, 118, 83, 0) 100%);
   border-bottom: 1px solid #{$border-color};
 }
 
@@ -97,7 +99,7 @@ $transition-speed: 0.3s;
   font-weight: 500;
 }
 
-// Stat Items - Better symmetry
+// Stat Items
 .stat-item {
   text-align: center;
   padding: 1.5rem 0;
@@ -119,7 +121,7 @@ $transition-speed: 0.3s;
   .stat-value {
     font-size: 24px;
     font-weight: 700;
-    background: linear-gradient(135deg, #{$accent-color} 0%, #4f46e5 100%);
+    background: linear-gradient(135deg, #{$coffee-dark} 0%, #{$coffee-medium} 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -135,9 +137,9 @@ $transition-speed: 0.3s;
   }
 }
 
-// Filter Card - Subtle background gradient
+// Filter Card
 .filter-card {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+  background: linear-gradient(135deg, rgba(155, 118, 83, 0.08) 0%, rgba(155, 118, 83, 0.02) 100%);
 
   .card-header {
     background: transparent;
@@ -146,7 +148,7 @@ $transition-speed: 0.3s;
 
 // Modern Items
 .modern-item {
-  --background: rgba(255, 255, 255, 0.5);
+  --background: rgba(255, 251, 247, 0.5);
   --border-bottom: none;
   --padding-start: 0;
   --padding-end: 0;
@@ -157,8 +159,8 @@ $transition-speed: 0.3s;
   transition: all $transition-speed ease;
 
   &:focus-within {
-    border-color: #{$accent-color};
-    box-shadow: 0 0 0 3px #{$accent-light};
+    border-color: #{$coffee-medium};
+    box-shadow: 0 0 0 3px rgba(155, 118, 83, 0.1);
   }
 
   ion-label {
@@ -181,13 +183,13 @@ $transition-speed: 0.3s;
 // Registration Card
 .registration-card {
   ion-item {
-    --background: rgba(255, 255, 255, 0.5);
+    --background: rgba(255, 251, 247, 0.5);
   }
 }
 
 // Modern Button
 .modern-button {
-  --background: linear-gradient(135deg, #{$accent-color} 0%, #4f46e5 100%);
+  --background: linear-gradient(135deg, #{$coffee-dark} 0%, #{$coffee-medium} 100%);
   --color: white;
   --padding-start: 1.5rem;
   --padding-end: 1.5rem;
@@ -197,12 +199,12 @@ $transition-speed: 0.3s;
   font-weight: 600;
   letter-spacing: 0.3px;
   text-transform: none;
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 6px 16px rgba(111, 78, 55, 0.25);
   transition: all $transition-speed ease;
   margin-top: 1rem;
 
   &:hover:not([disabled]) {
-    box-shadow: 0 10px 24px rgba(99, 102, 241, 0.35);
+    box-shadow: 0 10px 24px rgba(111, 78, 55, 0.35);
     transform: translateY(-2px);
   }
 
@@ -219,17 +221,17 @@ $transition-speed: 0.3s;
 
 // Records Card
 .production-item {
-  --background: #fafafa;
+  --background: #{$cream-light};
   --padding-start: 0;
   border-bottom: 1px solid #{$border-color};
   transition: background-color $transition-speed ease;
 
   &:hover {
-    --background: #f0f0f0;
+    --background: #{$cream-white};
   }
 
   h3 {
-    color: #{$accent-color};
+    color: #{$coffee-dark};
     margin-bottom: 0.5rem;
     font-size: 15px;
     font-weight: 600;
@@ -248,7 +250,7 @@ $transition-speed: 0.3s;
   }
 
   ion-icon {
-    color: #{$accent-color};
+    color: #{$coffee-medium};
     margin-right: 1rem;
   }
 }
@@ -261,7 +263,7 @@ $transition-speed: 0.3s;
   ion-icon {
     font-size: 48px;
     margin-bottom: 1rem;
-    color: #{$accent-color};
+    color: #{$coffee-medium};
     opacity: 0.4;
   }
 
@@ -296,131 +298,6 @@ $transition-speed: 0.3s;
   }
 }
 
-// Responsive Design
-@media (max-width: 576px) {
-  .content-wrapper {
-    padding: 1rem 0.75rem;
-  }
-
-  .stat-item {
-    padding: 1rem 0;
-
-    .stat-value {
-      font-size: 20px;
-    }
-  }
-
-  .chart-container {
-    height: 250px !important;
-  }
-
-  .header-title {
-    font-size: 18px;
-  }
-}
-
-@media (min-width: 768px) {
-  .content-wrapper {
-    padding: 2rem 1.5rem;
-  }
-
-  .card-header {
-    --padding-start: 2rem;
-    --padding-end: 2rem;
-  }
-
-  .stat-item {
-    padding: 2rem 1rem;
-  }
-
-  .chart-container {
-    height: 350px !important;
-  }
-}
-
-// Dark Mode Support
-:host-context(.dark) {
-  .professional-header {
-    --background: #{$secondary-color};
-    --border-bottom: 1px solid #2d3e4e;
-  }
-
-  .professional-home {
-    --background: linear-gradient(135deg, #{$secondary-color} 0%, #{$primary-color} 100%);
-  }
-
-  .modern-card {
-    --background: #{$secondary-color};
-    border-color: #2d3e4e;
-
-    &:hover {
-      --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-  }
-
-  .card-header {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0) 100%);
-    border-bottom-color: #2d3e4e;
-  }
-
-  .card-title,
-  .header-title {
-    color: #{$accent-light};
-  }
-
-  .card-subtitle {
-    color: #{$text-muted};
-  }
-
-  .stat-item {
-    border-right-color: #2d3e4e;
-  }
-
-  .modern-item {
-    --background: #{$secondary-color};
-    border-color: #2d3e4e;
-    background: #{$secondary-color};
-
-    ion-label {
-      color: #{$accent-light};
-    }
-
-    ion-input,
-    ion-select {
-      color: #{$accent-light};
-
-      &::placeholder {
-        color: #{$text-muted};
-      }
-    }
-
-    &:focus-within {
-      border-color: #{$accent-color};
-    }
-  }
-
-  .production-item {
-    --background: #{$secondary-color};
-    border-bottom-color: #2d3e4e;
-
-    &:hover {
-      --background: #252f3d;
-    }
-
-    h3 {
-      color: #{$accent-color};
-    }
-
-    p {
-      color: #{$text-muted};
-    }
-  }
-
-  .no-records {
-    color: #{$text-muted};
-  }
-}
-
 // Welcome Section
 .welcome-section {
   text-align: center;
@@ -429,15 +306,15 @@ $transition-speed: 0.3s;
 
   .welcome-icon {
     font-size: 4rem;
-    color: #{$accent-color};
+    color: #{$coffee-medium};
     margin-bottom: 1rem;
-    opacity: 0.8;
+    opacity: 0.9;
   }
 
   .welcome-title {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #{$text-dark};
+    color: #{$coffee-dark};
     margin: 0 0 0.5rem;
     letter-spacing: -0.5px;
   }
@@ -464,7 +341,7 @@ $transition-speed: 0.3s;
 .role-card {
   --background: #{$background-white};
   border-radius: #{$border-radius-lg};
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(111, 78, 55, 0.12);
   border: 1px solid #{$border-color};
   overflow: hidden;
   transition: all $transition-speed ease;
@@ -472,7 +349,7 @@ $transition-speed: 0.3s;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 32px rgba(111, 78, 55, 0.18);
   }
 
   .card-icon-wrapper {
@@ -489,11 +366,11 @@ $transition-speed: 0.3s;
   }
 
   .user-gradient {
-    background: linear-gradient(135deg, #{$accent-color} 0%, #4f46e5 100%);
+    background: linear-gradient(135deg, #{$coffee-dark} 0%, #{$coffee-medium} 100%);
   }
 
   .admin-gradient {
-    background: linear-gradient(135deg, #{$success-color} 0%, #059669 100%);
+    background: linear-gradient(135deg, #{$coffee-medium} 0%, #{$coffee-light} 100%);
   }
 
   ion-card-header {
@@ -537,7 +414,7 @@ $transition-speed: 0.3s;
 
       ion-icon {
         font-size: 1.2rem;
-        color: #{$accent-color};
+        color: #{$coffee-medium};
         flex-shrink: 0;
       }
 
@@ -550,7 +427,7 @@ $transition-speed: 0.3s;
   }
 
   .access-button {
-    --color: #{$accent-color};
+    --color: #{$coffee-dark};
     --padding-start: 0;
     --padding-end: 0;
     font-weight: 600;
@@ -577,8 +454,28 @@ $transition-speed: 0.3s;
   }
 }
 
-// Responsive Design Updates
+// Responsive Design
 @media (max-width: 576px) {
+  .content-wrapper {
+    padding: 1rem 0.75rem;
+  }
+
+  .stat-item {
+    padding: 1rem 0;
+
+    .stat-value {
+      font-size: 20px;
+    }
+  }
+
+  .chart-container {
+    height: 250px !important;
+  }
+
+  .header-title {
+    font-size: 18px;
+  }
+
   .welcome-section {
     padding: 1.5rem 0 2rem;
 
@@ -610,11 +507,114 @@ $transition-speed: 0.3s;
   }
 }
 
-// Dark Mode Updates
+@media (min-width: 768px) {
+  .content-wrapper {
+    padding: 2rem 1.5rem;
+  }
+
+  .card-header {
+    --padding-start: 2rem;
+    --padding-end: 2rem;
+  }
+
+  .stat-item {
+    padding: 2rem 1rem;
+  }
+
+  .chart-container {
+    height: 350px !important;
+  }
+}
+
+// Dark Mode Support
 :host-context(.dark) {
+  .professional-header {
+    --background: #{$coffee-dark};
+    --border-bottom: 1px solid #{$coffee-medium};
+  }
+
+  .professional-home {
+    --background: linear-gradient(135deg, #{$coffee-dark} 0%, #{$text-dark} 100%);
+  }
+
+  .modern-card {
+    --background: rgba(111, 78, 55, 0.2);
+    border-color: #{$coffee-medium};
+
+    &:hover {
+      --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, rgba(155, 118, 83, 0.15) 0%, rgba(155, 118, 83, 0) 100%);
+    border-bottom-color: #{$coffee-medium};
+  }
+
+  .card-title,
+  .header-title {
+    color: #{$cream-light};
+  }
+
+  .card-subtitle {
+    color: #{$text-muted};
+  }
+
+  .stat-item {
+    border-right-color: #{$coffee-medium};
+  }
+
+  .modern-item {
+    --background: rgba(111, 78, 55, 0.2);
+    border-color: #{$coffee-medium};
+    background: rgba(111, 78, 55, 0.2);
+
+    ion-label {
+      color: #{$cream-light};
+    }
+
+    ion-input,
+    ion-select {
+      color: #{$cream-light};
+
+      &::placeholder {
+        color: #{$text-muted};
+      }
+    }
+
+    &:focus-within {
+      border-color: #{$coffee-light};
+    }
+  }
+
+  .production-item {
+    --background: rgba(111, 78, 55, 0.2);
+    border-bottom-color: #{$coffee-medium};
+
+    &:hover {
+      --background: rgba(111, 78, 55, 0.3);
+    }
+
+    h3 {
+      color: #{$coffee-light};
+    }
+
+    p {
+      color: #{$text-muted};
+    }
+  }
+
+  .no-records {
+    color: #{$text-muted};
+  }
+
   .welcome-section {
+    .welcome-icon {
+      color: #{$coffee-light};
+    }
+
     .welcome-title {
-      color: #{$accent-light};
+      color: #{$cream-light};
     }
 
     .welcome-subtitle {
@@ -623,15 +623,15 @@ $transition-speed: 0.3s;
   }
 
   .role-card {
-    --background: #{$secondary-color};
-    border-color: #2d3e4e;
+    --background: rgba(111, 78, 55, 0.2);
+    border-color: #{$coffee-medium};
 
     &:hover {
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
     }
 
     .role-title {
-      color: #{$accent-light};
+      color: #{$cream-light};
     }
 
     .role-subtitle {
@@ -639,18 +639,22 @@ $transition-speed: 0.3s;
     }
 
     .feature-item {
+      ion-icon {
+        color: #{$coffee-light};
+      }
+
       span {
         color: #{$text-muted};
       }
     }
 
     .access-button {
-      --color: #{$accent-color};
+      --color: #{$coffee-light};
     }
   }
 
   .footer-section {
-    border-top-color: #2d3e4e;
+    border-top-color: #{$coffee-medium};
 
     .footer-text {
       color: #{$text-muted};

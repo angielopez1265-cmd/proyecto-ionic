@@ -26,6 +26,7 @@ export class ReservationPage implements OnInit {
   selectedDecoration: string = '';
   total: number = 0;
   minDate: string = '';
+  hasPendingReservations: boolean = false;
 
   menuItems: MenuItem[] = [];
   filteredMenuItems: MenuItem[] = [];
@@ -42,11 +43,36 @@ export class ReservationPage implements OnInit {
     private router: Router
   ) { }
 
-  ngOnInit() {
+  async ngOnInit() {
+    // Verificar si el usuario tiene reservas pendientes
+    await this.checkPendingReservations();
+    
     this.menuItems = this.menuService.getMenuItems();
     this.filterMenuItems();
     this.tables = this.tableService.getTables();
     this.minDate = new Date().toISOString();
+  }
+
+  async checkPendingReservations() {
+    // La funcionalidad de reservas pendientes está deshabilitada
+    this.hasPendingReservations = false;
+  }
+
+  async showPendingReservationsMessage() {
+    const toast = await this.toastCtrl.create({
+      message: 'Ya tienes una reserva pendiente. Espera la aprobación del administrador antes de crear otra.',
+      duration: 4000,
+      color: 'warning',
+      buttons: [
+        {
+          text: 'Ver Mis Reservas',
+          handler: () => {
+            this.router.navigate(['tabs/reservations']);
+          }
+        }
+      ]
+    });
+    toast.present();
   }
 
   changeCategory(event: any) {
@@ -120,6 +146,18 @@ export class ReservationPage implements OnInit {
   }
 
   async submitReservation() {
+    // Validar que no tenga reservas pendientes
+    if (this.hasPendingReservations) {
+      const toast = await this.toastCtrl.create({
+        message: 'No puedes crear otra reserva mientras tengas una pendiente de aprobación.',
+        duration: 3000,
+        color: 'warning'
+      });
+      toast.present();
+      this.router.navigate(['tabs/reservations']);
+      return;
+    }
+
     if (!this.dateTime || !this.paymentMethod || !this.selectedTable || Object.keys(this.selectedItems).length === 0) {
       const toast = await this.toastCtrl.create({
         message: 'Completa todos los campos requeridos',

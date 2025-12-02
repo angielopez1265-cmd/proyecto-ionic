@@ -29,6 +29,8 @@ export class AdminPage implements OnInit, OnDestroy {
   totalOwed: number = 0;
   reservations$: Observable<any[]> | null = null;
   inventory$: Observable<any[]> | null = null;
+  allReservations: any[] = [];
+  pendingReservations: any[] = [];
   orderQuantities: { [key: string]: number } = {};
   incomeChartInstance: Chart | null = null;
   productsChartInstance: Chart | null = null;
@@ -50,9 +52,18 @@ export class AdminPage implements OnInit, OnDestroy {
     this.reservations$ = this.reservationService.getAllReservations();
     this.inventory$ = this.inventoryService.getInventory();
 
+    // Subscribe to reservations to get real-time updates
+    this.reservations$.subscribe(reservations => {
+      this.allReservations = reservations;
+      this.pendingReservations = reservations.filter(res => res.status === 'pending');
+    });
+
     // Load total owed from localStorage
     this.loadTotalOwed();
 
+    // Create test reservations if none exist
+    this.createTestReservations();
+    
     // Initialize sample data if needed
     this.initializeSampleData();
 
@@ -86,6 +97,71 @@ export class AdminPage implements OnInit, OnDestroy {
     }
   }
 
+  private createTestReservations() {
+    // Check if we already have reservations
+    if (this.allReservations.length > 0) return;
+
+    // Create some test pending reservations for admin testing
+    const testReservations = [
+      {
+        id: 'test1',
+        userId: 'admin-test',
+        date: '2025-12-02',
+        time: '14:30',
+        paymentMethod: 'efectivo',
+        items: [
+          { menuItem: { id: '1', name: 'Café Americano', description: '', price: 2500, category: 'drink' as const, type: 'non-alcoholic' as const }, quantity: 2 },
+          { menuItem: { id: '5', name: 'Croissants', description: '', price: 8000, category: 'dish' as const, type: 'non-alcoholic' as const }, quantity: 1 }
+        ],
+        table: '5',
+        numberOfPeople: 2,
+        decoration: 'ninguna',
+        total: 13000,
+        status: 'pending' as const,
+        createdAt: new Date()
+      },
+      {
+        id: 'test2',
+        userId: 'admin-test',
+        date: '2025-12-03',
+        time: '10:15',
+        paymentMethod: 'tarjeta',
+        items: [
+          { menuItem: { id: '2', name: 'Cappuccino', description: '', price: 3500, category: 'drink' as const, type: 'non-alcoholic' as const }, quantity: 3 },
+          { menuItem: { id: '6', name: 'Galletas', description: '', price: 2500, category: 'dish' as const, type: 'non-alcoholic' as const }, quantity: 2 }
+        ],
+        table: '3',
+        numberOfPeople: 3,
+        decoration: 'globos',
+        total: 15500,
+        status: 'pending' as const,
+        createdAt: new Date()
+      },
+      {
+        id: 'test3',
+        userId: 'admin-test',
+        date: '2025-12-01',
+        time: '16:00',
+        paymentMethod: 'efectivo',
+        items: [
+          { menuItem: { id: '4', name: 'Chocolate', description: '', price: 6000, category: 'drink' as const, type: 'non-alcoholic' as const }, quantity: 1 },
+          { menuItem: { id: '5', name: 'Croissants', description: '', price: 8000, category: 'dish' as const, type: 'non-alcoholic' as const }, quantity: 2 }
+        ],
+        table: '1',
+        numberOfPeople: 1,
+        decoration: 'ninguna',
+        total: 20000,
+        status: 'pending' as const,
+        createdAt: new Date()
+      }
+    ];
+
+    // Add test reservations to storage
+    testReservations.forEach(reservation => {
+      this.reservationService.createReservation(reservation);
+    });
+  }
+
   calculateTotalIncome() {
     this.reservations$?.subscribe(reservations => {
       const approvedReservations = reservations.filter(res => res.status === 'approved');
@@ -95,14 +171,40 @@ export class AdminPage implements OnInit, OnDestroy {
     });
   }
 
-  approveReservation(id: string) {
-    this.reservationService.updateReservationStatus(id, 'approved', new Date());
-    // Recalculate totals after approval
-    setTimeout(() => this.calculateTotalIncome(), 100);
+  async approveReservation(id: string) {
+    await this.reservationService.updateReservationStatus(id, 'approved', new Date());
+    
+    // Update local data immediately
+    const reservation = this.allReservations.find(r => r.id === id);
+    if (reservation) {
+      reservation.status = 'approved';
+      reservation.approvedAt = new Date();
+      this.pendingReservations = this.pendingReservations.filter(r => r.id !== id);
+    }
+    
+    // Recalculate totals
+    this.calculateTotalIncome();
+    
+    const toast = await this.toastCtrl.create({
+      message: 'Reserva aprobada exitosamente',
+      duration: 2000,
+      color: 'success'
+    });
+    toast.present();
   }
 
-  rejectReservation(id: string) {
-    this.reservationService.updateReservationStatus(id, 'rejected');
+  async rejectReservation(id: string) {
+    await this.reservationService.updateReservationStatus(id, 'rejected');
+    
+    // Update local data immediately
+    this.pendingReservations = this.pendingReservations.filter(r => r.id !== id);
+    
+    const toast = await this.toastCtrl.create({
+      message: 'Reserva rechazada',
+      duration: 2000,
+      color: 'warning'
+    });
+    toast.present();
   }
 
   createIncomeChart() {
@@ -204,7 +306,7 @@ export class AdminPage implements OnInit, OnDestroy {
     this.productsChartInstance = new Chart(this.productsChartRef.nativeElement, {
       type: 'pie',
       data: {
-        labels: ['Bandeja Paisa', 'Ajiaco', 'Café', 'Cerveza', 'Sancocho'],
+        labels: ['Café Americano', 'Cappuccino', 'Croissants', 'Chocolate', 'Té'],
         datasets: [{
           data: [45, 25, 15, 10, 5], // Sample data - will be updated with real data
           backgroundColor: [
@@ -396,23 +498,11 @@ export class AdminPage implements OnInit, OnDestroy {
   }
 
   getPendingReservationsCount(): number {
-    let count = 0;
-    if (this.reservations$) {
-      this.reservations$.subscribe(reservations => {
-        count = reservations.filter(res => res.status === 'pending').length;
-      });
-    }
-    return count;
+    return this.pendingReservations.length;
   }
 
   getPendingReservations(): any[] {
-    let pendingReservations: any[] = [];
-    if (this.reservations$) {
-      this.reservations$.subscribe(reservations => {
-        pendingReservations = reservations.filter(res => res.status === 'pending');
-      });
-    }
-    return pendingReservations;
+    return this.pendingReservations;
   }
 
   async logout() {

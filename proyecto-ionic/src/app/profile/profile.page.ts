@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonicModule, ToastController } from '@ionic/angular';
+import { Router } from '@angular/router';
 import { Auth } from '../services/auth';
 import { User } from '../models/user.model';
 
@@ -19,7 +20,8 @@ export class ProfilePage implements OnInit {
 
   constructor(
     private authService: Auth,
-    private toastCtrl: ToastController
+    private toastCtrl: ToastController,
+    private router: Router
   ) { }
 
   async ngOnInit() {
@@ -63,6 +65,50 @@ export class ProfilePage implements OnInit {
         toast.present();
       }
     }
+  }
+
+  /**
+   * Getter para el role del usuario actual
+   */
+  get userRole(): string | null {
+    return this.user?.role || null;
+  }
+
+  /**
+   * Cerrar sesión y redirigir al login
+   */
+  async logout(): Promise<void> {
+    try {
+      this.authService.logout();
+      const toast = await this.toastCtrl.create({
+        message: 'Sesión cerrada exitosamente',
+        duration: 2000,
+        color: 'success'
+      });
+      toast.present();
+      this.router.navigate(['/login']);
+    } catch (error) {
+      const toast = await this.toastCtrl.create({
+        message: 'Error al cerrar sesión',
+        duration: 2000,
+        color: 'danger'
+      });
+      toast.present();
+    }
+  }
+
+  /**
+   * Navegar al panel de usuario
+   */
+  goToUserDashboard(): void {
+    this.router.navigate(['/tabs']);
+  }
+
+  /**
+   * Navegar al panel de administrador
+   */
+  goToAdminDashboard(): void {
+    this.router.navigate(['/admin']);
   }
 
 }

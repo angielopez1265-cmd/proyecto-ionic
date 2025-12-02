@@ -1,16 +1,16 @@
-// Import or define the same color variables as login.page.scss
-$primary-color: #0f1419;
-$secondary-color: #1a2332;
-$accent-color: #6366f1;
-$accent-light: #e0e7ff;
-$text-dark: #0f1419;
-$text-light: #5a6b7a;
-$text-muted: #8a97a8;
-$border-color: #e2e8f0;
-$success-color: #10b981;
-$error-color: #ef4444;
-$background-light: #f8fafc;
-$background-white: #ffffff;
+// Café color palette
+$coffee-dark: #6F4E37;
+$coffee-medium: #9B7653;
+$coffee-light: #D4A574;
+$cream-light: #F5EFE7;
+$cream-white: #FFFBF7;
+$text-dark: #3E2723;
+$text-light: #795548;
+$text-muted: #A1887F;
+$border-color: #E8DCC8;
+$error-color: #EF4444;
+$background-light: #FBF9F7;
+$background-white: #FFFBF7;
 
 $spacing-unit: 1rem;
 $border-radius: 12px;
@@ -18,27 +18,39 @@ $border-radius-lg: 16px;
 $transition-speed: 0.3s;
 
 .professional-register {
-  --background: linear-gradient(135deg, #{$background-light} 0%, #{$background-white} 100%);
-  --overflow: hidden;
+  --background: linear-gradient(135deg, #{$cream-light} 0%, #{$cream-white} 100%);
+  --overflow: auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+}
+
+.register-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: auto;
+  padding: 1rem;
+  margin: auto;
 }
 
 .register-container {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 420px;
-  padding: 2rem 1.5rem;
+  max-width: 360px;
+  padding: 1.5rem 1.25rem;
   align-items: center;
+  margin: auto;
 }
 
-// Logo section - centered and symmetric
+// Logo section - centered
 .logo-section {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,19 +58,19 @@ $transition-speed: 0.3s;
 }
 
 .logo-circle {
-  width: 80px;
-  height: 80px;
-  margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, #{$accent-color} 0%, #4f46e5 100%);
+  width: 70px;
+  height: 70px;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, #{$coffee-dark} 0%, #{$coffee-medium} 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 8px 20px rgba(111, 78, 55, 0.2);
   animation: slideDown 0.6s ease-out;
 
   ion-icon {
-    font-size: 40px;
+    font-size: 36px;
     color: white;
   }
 }
@@ -75,15 +87,15 @@ $transition-speed: 0.3s;
 }
 
 .app-title {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
-  color: #{$text-dark};
+  color: #{$coffee-dark};
   margin: 0 0 0.5rem 0;
   letter-spacing: -0.5px;
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 13px;
   color: #{$text-light};
   margin: 0;
   font-weight: 400;
@@ -94,7 +106,7 @@ $transition-speed: 0.3s;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
   width: 100%;
 }
 
@@ -105,32 +117,31 @@ $transition-speed: 0.3s;
   width: 100%;
 }
 
-// Modern input styling
 .modern-input {
   --background: #{$background-white};
   --border-radius: #{$border-radius};
   --border-bottom: none;
-  --padding-start: 1.25rem;
-  --padding-end: 1.25rem;
-  --min-height: 52px;
+  --padding-start: 1rem;
+  --padding-end: 1rem;
+  --min-height: 48px;
   border: 1px solid #{$border-color};
   border-radius: #{$border-radius};
   background: #{$background-white};
   transition: all $transition-speed ease;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 6px rgba(62, 39, 35, 0.04);
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0 1.25rem;
+  padding: 0 1rem;
 
   &:focus-within {
-    border-color: #{$accent-color};
-    box-shadow: 0 0 0 3px #{$accent-light}, 0 2px 6px rgba(0, 0, 0, 0.04);
+    border-color: #{$coffee-medium};
+    box-shadow: 0 0 0 3px rgba(155, 118, 83, 0.1), 0 2px 6px rgba(62, 39, 35, 0.04);
   }
 
   ion-icon {
     color: #{$text-muted};
-    font-size: 20px;
+    font-size: 18px;
     flex-shrink: 0;
     transition: color $transition-speed ease;
 
@@ -139,19 +150,19 @@ $transition-speed: 0.3s;
       cursor: pointer;
 
       &:hover {
-        color: #{$accent-color};
+        color: #{$coffee-dark};
       }
     }
   }
 
   &:focus-within ion-icon:not(.toggle-password) {
-    color: #{$accent-color};
+    color: #{$coffee-dark};
   }
 
   ion-input {
     --padding-start: 0;
     --padding-end: 0;
-    font-size: 16px;
+    font-size: 15px;
     color: #{$text-dark};
     flex: 1;
 
@@ -175,25 +186,24 @@ $transition-speed: 0.3s;
   }
 
   .remember-text {
-    font-size: 14px;
+    font-size: 13px;
     color: #{$text-dark};
     font-weight: 500;
   }
 }
 
-// Register button
 .register-button {
-  --background: linear-gradient(135deg, #{$accent-color} 0%, #4f46e5 100%);
+  --background: linear-gradient(135deg, #{$coffee-dark} 0%, #{$coffee-medium} 100%);
   --color: white;
   --padding-start: 1.5rem;
   --padding-end: 1.5rem;
-  --min-height: 52px;
+  --min-height: 48px;
   --border-radius: #{$border-radius};
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.3px;
   text-transform: none;
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 6px 16px rgba(111, 78, 55, 0.25);
   transition: all $transition-speed ease;
 
   .button-text {
@@ -201,7 +211,7 @@ $transition-speed: 0.3s;
   }
 
   &:hover:not([disabled]) {
-    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+    box-shadow: 0 10px 24px rgba(111, 78, 55, 0.35);
     transform: translateY(-2px);
   }
 
@@ -211,7 +221,7 @@ $transition-speed: 0.3s;
   }
 
   ion-icon {
-    font-size: 18px;
+    font-size: 16px;
   }
 }
 
@@ -220,7 +230,7 @@ $transition-speed: 0.3s;
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin: 1.5rem 0;
+  margin: 1rem 0;
   width: 100%;
 
   .divider-line {
@@ -230,58 +240,17 @@ $transition-speed: 0.3s;
   }
 
   .divider-text {
-    font-size: 13px;
+    font-size: 12px;
     color: #{$text-muted};
     font-weight: 500;
     white-space: nowrap;
   }
 }
 
-// Social buttons - symmetric layout
-.social-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  width: 100%;
-}
-
-.social-button {
-  --background: #{$background-white};
-  --color: #{$text-dark};
-  --padding-start: 1rem;
-  --padding-end: 1rem;
-  --min-height: 48px;
-  --border-radius: #{$border-radius};
-  border: 1.5px solid #{$border-color};
-  font-size: 14px;
-  font-weight: 600;
-  text-transform: none;
-  transition: all $transition-speed ease;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-
-  &:hover {
-    border-color: #{$accent-color};
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
-  }
-
-  ion-icon {
-    font-size: 20px;
-    margin-right: 0.5rem;
-  }
-
-  &.google-button {
-    --color: #1f2937;
-  }
-
-  &.apple-button {
-    --color: #000;
-  }
-}
-
 // Sign in section - centered
 .signin-section {
   text-align: center;
-  padding-top: 1.5rem;
+  padding-top: 1.25rem;
   border-top: 1px solid #{$border-color};
   display: flex;
   justify-content: center;
@@ -290,20 +259,20 @@ $transition-speed: 0.3s;
   width: 100%;
 
   .signin-text {
-    font-size: 14px;
+    font-size: 13px;
     color: #{$text-light};
   }
 
   .signin-link {
-    --color: #{$accent-color};
+    --color: #{$coffee-dark};
     --padding-start: 0;
     --padding-end: 0;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     text-decoration: none;
 
     &:hover {
-      --color: #4f46e5;
+      --color: #{$coffee-medium};
       text-decoration: underline;
     }
   }
@@ -313,56 +282,57 @@ $transition-speed: 0.3s;
 .professional-header {
   --background: #{$background-white};
   --border-bottom: 1px solid #{$border-color};
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgba(62, 39, 35, 0.06);
 }
 
 .toolbar-modern {
   --padding-start: #{$spacing-unit};
   --padding-end: #{$spacing-unit};
+  --color: #{$coffee-dark};
 }
 
 // Responsive design
 @media (min-width: 768px) {
   .register-container {
-    padding: 3rem 2rem;
-    max-width: 450px;
+    padding: 2rem 1.5rem;
+    max-width: 380px;
   }
 
   .logo-circle {
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
 
     ion-icon {
-      font-size: 50px;
+      font-size: 40px;
     }
   }
 
   .app-title {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .register-form {
-    gap: 1.75rem;
+    gap: 1.25rem;
   }
 
   .modern-input {
-    --min-height: 56px;
+    --min-height: 52px;
   }
 
   .register-button {
-    --min-height: 56px;
-    font-size: 17px;
+    --min-height: 52px;
+    font-size: 16px;
   }
 }
 
 // Dark mode support
 :host-context(.dark) {
   .professional-register {
-    --background: linear-gradient(135deg, #{$secondary-color} 0%, #{$primary-color} 100%);
+    --background: linear-gradient(135deg, #{$coffee-dark} 0%, #{$text-dark} 100%);
   }
 
   .app-title {
-    color: #{$accent-light};
+    color: #{$cream-light};
   }
 
   .subtitle,
@@ -372,12 +342,12 @@ $transition-speed: 0.3s;
   }
 
   .modern-input {
-    --background: #{$secondary-color};
-    --color: #{$accent-light};
-    border-color: #2d3e4e;
+    --background: rgba(212, 165, 116, 0.1);
+    --color: #{$cream-light};
+    border-color: #{$coffee-medium};
 
     &:focus-within {
-      border-color: #{$accent-color};
+      border-color: #{$coffee-light};
     }
 
     ion-input::placeholder {
@@ -387,22 +357,12 @@ $transition-speed: 0.3s;
 
   .divider-line,
   .signin-section {
-    border-color: #2d3e4e;
+    border-color: #{$coffee-medium};
   }
 
   .divider-text,
   .signin-text {
     color: #{$text-muted};
-  }
-
-  .social-button {
-    --background: #{$secondary-color};
-    --color: #{$accent-light};
-    border-color: #2d3e4e;
-
-    &:hover {
-      border-color: #{$accent-color};
-    }
   }
 }
 
@@ -419,3 +379,4 @@ $transition-speed: 0.3s;
 .register-form {
   animation: fadeIn 0.5s ease-out 0.2s both;
 }
+ 

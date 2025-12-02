@@ -1,27 +1,27 @@
-$primary-color: #0f1419;
-$secondary-color: #1a2332;
-$accent-color: #6366f1;
-$accent-light: #e0e7ff;
-$text-dark: #0f1419;
-$text-light: #5a6b7a;
-$text-muted: #8a97a8;
-$border-color: #e2e8f0;
+$coffee-dark: #6F4E37;
+$coffee-medium: #9B7653;
+$coffee-light: #D4A574;
+$cream-light: #F5EFE7;
+$cream-white: #FFFBF7;
+$text-dark: #3E2723;
+$text-light: #795548;
+$text-muted: #A1887F;
+$border-color: #E8DCC8;
 $success-color: #10b981;
 $warning-color: #f59e0b;
 $error-color: #ef4444;
-$background-light: #f8fafc;
-$background-white: #ffffff;
+$background-light: #FBF9F7;
+$background-white: #FFFBF7;
 
 $spacing-unit: 1rem;
 $border-radius: 12px;
 $border-radius-lg: 16px;
 $transition-speed: 0.3s;
 
-// Header
 .professional-header {
   --background: #{$background-white};
   --border-bottom: 1px solid #{$border-color};
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(111, 78, 55, 0.06);
 }
 
 .toolbar-modern {
@@ -37,7 +37,7 @@ $transition-speed: 0.3s;
 }
 
 .logout-button {
-  --color: #{$accent-color};
+  --color: #{$coffee-dark};
   --padding-start: 0.5rem;
   --padding-end: 0.5rem;
   transition: all $transition-speed ease;
@@ -47,9 +47,8 @@ $transition-speed: 0.3s;
   }
 }
 
-// Main Content
 .professional-settings {
-  --background: linear-gradient(135deg, #{$background-light} 0%, #{$background-white} 100%);
+  --background: linear-gradient(135deg, #{$cream-light} 0%, #{$cream-white} 100%);
 }
 
 .settings-container {
@@ -58,7 +57,6 @@ $transition-speed: 0.3s;
   margin: 0 auto;
 }
 
-// Welcome Section
 .welcome-section {
   text-align: center;
   padding: 2rem 0 3rem;
@@ -66,7 +64,7 @@ $transition-speed: 0.3s;
 
   .welcome-icon {
     font-size: 4rem;
-    color: #{$accent-color};
+    color: #{$coffee-dark};
     margin-bottom: 1rem;
     opacity: 0.8;
   }
@@ -87,11 +85,10 @@ $transition-speed: 0.3s;
   }
 }
 
-// Settings Sections
 .settings-section {
   background: #{$background-white};
   border-radius: #{$border-radius-lg};
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 12px rgba(111, 78, 55, 0.06);
   border: 1px solid #{$border-color};
   margin-bottom: 2rem;
   overflow: hidden;
@@ -102,10 +99,10 @@ $transition-speed: 0.3s;
     gap: 1rem;
     padding: 1.5rem 1.5rem 1rem;
     border-bottom: 1px solid #{$border-color};
-    background: rgba(99, 102, 241, 0.05);
+    background: rgba(155, 118, 83, 0.08);
 
     ion-icon {
-      color: #{$accent-color};
+      color: #{$coffee-dark};
       font-size: 24px;
       flex-shrink: 0;
     }
@@ -167,14 +164,14 @@ $transition-speed: 0.3s;
       border: 1px solid #{$border-color};
       border-radius: #{$border-radius};
       background: #{$background-white};
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 6px rgba(62, 39, 35, 0.04);
       font-size: 14px;
       transition: all $transition-speed ease;
       min-width: 140px;
 
       &:focus {
-        border-color: #{$accent-color};
-        box-shadow: 0 0 0 3px #{$accent-light}, 0 2px 6px rgba(0, 0, 0, 0.04);
+        border-color: #{$coffee-medium};
+        box-shadow: 0 0 0 3px rgba(155, 118, 83, 0.1), 0 2px 6px rgba(62, 39, 35, 0.04);
       }
     }
   }
@@ -184,24 +181,23 @@ $transition-speed: 0.3s;
     --padding-start: 0.75rem;
     --padding-end: 0.75rem;
     --min-height: 40px;
-    --color: #{$accent-color};
-    --border-color: #{$accent-color};
-    border: 1px solid #{$accent-color};
+    --color: #{$coffee-dark};
+    --border-color: #{$coffee-medium};
+    border: 1px solid #{$coffee-medium};
 
     &:hover {
-      --background: #{$accent-color};
+      --background: #{$coffee-dark};
       --color: white;
     }
   }
 
   .setting-toggle {
-    --handle-background: #{$accent-color};
-    --handle-background-checked: #{$accent-color};
-    --background-checked: rgba(99, 102, 241, 0.2);
+    --handle-background: #{$coffee-dark};
+    --handle-background-checked: #{$coffee-dark};
+    --background-checked: rgba(155, 118, 83, 0.2);
   }
 }
 
-// Account Actions
 .account-actions {
   display: flex;
   flex-direction: column;
@@ -327,19 +323,18 @@ $transition-speed: 0.3s;
   }
 }
 
-// Dark Mode Support
 :host-context(.dark) {
   .professional-header {
-    --background: #{$secondary-color};
-    --border-bottom: 1px solid #2d3e4e;
+    --background: #{$coffee-dark};
+    --border-bottom: 1px solid #{$coffee-medium};
   }
 
   .professional-settings {
-    --background: linear-gradient(135deg, #{$secondary-color} 0%, #{$primary-color} 100%);
+    --background: linear-gradient(135deg, #{$coffee-dark} 0%, #{$text-dark} 100%);
   }
 
   .welcome-title {
-    color: #{$accent-light};
+    color: #{$cream-light};
   }
 
   .welcome-subtitle {
@@ -347,24 +342,24 @@ $transition-speed: 0.3s;
   }
 
   .settings-section {
-    --background: #{$secondary-color};
-    border-color: #2d3e4e;
+    --background: rgba(111, 78, 55, 0.3);
+    border-color: #{$coffee-medium};
 
     .section-header {
-      border-bottom-color: #2d3e4e;
-      background: rgba(99, 102, 241, 0.1);
+      border-bottom-color: #{$coffee-medium};
+      background: rgba(155, 118, 83, 0.15);
     }
 
     .section-title {
-      color: #{$accent-light};
+      color: #{$cream-light};
     }
   }
 
   .setting-item {
-    border-bottom-color: #2d3e4e;
+    border-bottom-color: #{$coffee-medium};
 
     .setting-name {
-      color: #{$accent-light};
+      color: #{$cream-light};
     }
 
     .setting-description {
@@ -373,15 +368,15 @@ $transition-speed: 0.3s;
 
     .payment-select,
     .language-select {
-      --background: #{$secondary-color};
-      border-color: #2d3e4e;
-      background: #{$secondary-color};
-      --color: #{$accent-light};
+      --background: rgba(111, 78, 55, 0.3);
+      border-color: #{$coffee-medium};
+      background: rgba(111, 78, 55, 0.3);
+      --color: #{$cream-light};
     }
   }
 
   .app-info {
-    border-top-color: #2d3e4e;
+    border-top-color: #{$coffee-medium};
 
     .app-version {
       color: #{$text-muted};
